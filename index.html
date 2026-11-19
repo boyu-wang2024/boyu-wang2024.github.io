@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boyu Wang · Academic Homepage</title>
+  <meta name="description" content="Boyu Wang (王泊谕) — Undergraduate at SUSTech and Research Intern at ScaleLab, Shanghai Jiao Tong University. Robot learning, world action models, and test-time adaptation." />
+  <meta property="og:title" content="Boyu Wang · Academic Homepage" />
+  <meta property="og:description" content="Robot learning, world action models, and test-time adaptation for embodied agents." />
+  <meta property="og:image" content="https://boyu-wang2024.github.io/assets/Boyu_Wang_Portrait.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://boyu-wang2024.github.io/" />
+
+  <!-- Inline SVG Favicon: minimal warm-orange flower & indigo ring -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23253764'/%3E%3Ccircle cx='32' cy='21' r='8' fill='%23E46F38'/%3E%3Ccircle cx='42.5' cy='28.6' r='8' fill='%23F29A67'/%3E%3Ccircle cx='38.5' cy='40.8' r='8' fill='%23E46F38'/%3E%3Ccircle cx='25.5' cy='40.8' r='8' fill='%23F29A67'/%3E%3Ccircle cx='21.5' cy='28.6' r='8' fill='%23E46F38'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23F7F9FC'/%3E%3C/svg%3E" />
+
+  <link rel="preload" href="./assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Pre-paint check: restore session language & arm first-visit intro animation without FOUC -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var savedLang = params.get('lang') || sessionStorage.getItem('boyu_lang');
+        if (savedLang === 'zh' || savedLang === 'en') {
+          document.documentElement.setAttribute('data-lang', savedLang);
+          document.documentElement.setAttribute('lang', savedLang === 'zh' ? 'zh-CN' : 'en');
+        }
+        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var introPlayed = sessionStorage.getItem('boyu_intro_played') === '1';
+        if (!reduceMotion && !introPlayed) {
+          document.documentElement.classList.add('intro-pending');
+        }
+      } catch (e) {
+        /* Safe fallback if storage is unavailable */
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#about">
+    <span class="t-en">Skip to main content</span>
+    <span class="t-zh">跳至正文内容</span>
+  </a>
+
+  <!-- Ambient Mist Backdrop -->
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Boyu Wang Home" data-label-zh="王泊谕主页">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name t-en">Boyu Wang</span>
+        <span class="brand-name t-zh">王泊谕</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation" data-label-zh="主导航">
+        <a href="#about" class="nav-link"><span class="t-en">About</span><span class="t-zh">关于</span></a>
+        <a href="#education" class="nav-link"><span class="t-en">Education</span><span class="t-zh">教育</span></a>
+        <a href="#publications" class="nav-link"><span class="t-en">Publications</span><span class="t-zh">论文</span></a>
+        <a href="#experience" class="nav-link"><span class="t-en">Experience</span><span class="t-zh">科研经历</span></a>
+        <a href="#projects" class="nav-link"><span class="t-en">Projects</span><span class="t-zh">项目</span></a>
+        <a href="#honors" class="nav-link"><span class="t-en">Honors</span><span class="t-zh">荣誉</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Switch language" data-label-zh="切换语言">
+          <span class="lang-opt" data-opt="en">EN</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-opt" data-opt="zh">中文</span>
+        </button>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle menu" data-label-zh="打开或关闭菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="container mobile-nav-list" aria-label="Mobile Navigation" data-label-zh="移动端导航">
+        <a href="#about" class="mobile-nav-link"><span class="t-en">About</span><span class="t-zh">关于</span></a>
+        <a href="#education" class="mobile-nav-link"><span class="t-en">Education</span><span class="t-zh">教育背景</span></a>
+        <a href="#publications" class="mobile-nav-link"><span class="t-en">Selected Publications</span><span class="t-zh">精选论文</span></a>
+        <a href="#experience" class="mobile-nav-link"><span class="t-en">Research Experience</span><span class="t-zh">科研经历</span></a>
+        <a href="#projects" class="mobile-nav-link"><span class="t-en">Selected Projects</span><span class="t-zh">精选项目</span></a>
+        <a href="#honors" class="mobile-nav-link"><span class="t-en">Selected Honors</span><span class="t-zh">荣誉奖项</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. ABOUT / HERO ==================== -->
+    <section class="hero-section" id="about" tabindex="-1">
+      <div class="container hero-grid">
+        <!-- Left: Identity, Statement, Interests, Contact & CVs -->
+        <div class="hero-copy">
+          <div class="hero-kicker anim-fade anim-d1">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span class="t-en">Undergraduate Researcher · Robot Learning</span>
+            <span class="t-zh">本科科研实习生 · 机器人学习</span>
+          </div>
+
+          <h1 class="hero-title anim-fade anim-d2">
+            <span class="t-en">Boyu Wang <span class="title-sub">王泊谕</span></span>
+            <span class="t-zh">王泊谕 <span class="title-sub">Boyu Wang</span></span>
+          </h1>
+
+          <div class="hero-bio anim-fade anim-d3">
+            <p class="b-en">
+              Hi, I’m Boyu Wang, an undergraduate at <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">SUSTech</a>.
+              I’m currently a research intern at <a href="https://scalelab-sjtu.github.io/" target="_blank" rel="noopener">ScaleLab</a>,
+              <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener">Shanghai Jiao Tong University</a>, working with
+              <a href="https://scalelab-sjtu.github.io/people.html" target="_blank" rel="noopener">Yao Mu</a>.
+              I’m interested in how robots can predict the consequences of their actions and use recent experience to adapt when things don’t go as expected.
+              I explore this question through world action models and test-time adaptation for robot policies. Outside of research, I enjoy climbing.
+            </p>
+            <p class="b-zh">
+              你好，我是王泊谕，<a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">南方科技大学</a>本科生，目前在<a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener">上海交通大学</a>
+              <a href="https://scalelab-sjtu.github.io/" target="_blank" rel="noopener">ScaleLab</a> 实习，导师是<a href="https://scalelab-sjtu.github.io/people.html" target="_blank" rel="noopener">穆尧</a>老师。
+              我想研究的是：机器人能否预测自己的动作会怎样改变环境，并在结果和预期不同时，用刚刚获得的交互经验调整下一步？
+              围绕这个问题，我在探索世界动作模型和机器人策略的测试时适应。科研之外，我喜欢攀岩。
+            </p>
+          </div>
+
+          <!-- Research Interests -->
+          <div class="interest-row anim-fade anim-d4" aria-label="Research Interests" data-label-zh="研究方向">
+            <span class="interest-label">
+              <span class="t-en">Interests</span>
+              <span class="t-zh">研究方向</span>
+            </span>
+            <div class="interest-pills">
+              <span class="pill"><span class="t-en">Robot Learning</span><span class="t-zh">机器人学习</span></span>
+              <span class="pill"><span class="t-en">World Action Models</span><span class="t-zh">世界动作模型</span></span>
+              <span class="pill"><span class="t-en">Test-Time Adaptation</span><span class="t-zh">测试时适应</span></span>
+            </div>
+          </div>
+
+          <!-- Contact & Two CVs -->
+          <div class="contact-bar anim-fade anim-d5">
+            <a class="action-btn action-btn--primary" href="mailto:12411816@mail.sustech.edu.cn">
+              <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+                <path d="M3.5 7l8.5 6 8.5-6"></path>
+              </svg>
+              <span>12411816@mail.sustech.edu.cn</span>
+            </a>
+
+            <a class="action-btn" href="https://github.com/boyu-wang2024" target="_blank" rel="noopener">
+              <svg class="btn-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.53 2.865 8.374 6.839 9.73.5.095.682-.222.682-.494 0-.244-.009-.89-.014-1.747-2.782.619-3.369-1.374-3.369-1.374-.454-1.182-1.11-1.497-1.11-1.497-.908-.637.069-.624.069-.624 1.003.073 1.531 1.056 1.531 1.056.892 1.566 2.341 1.114 2.91.852.091-.663.35-1.115.636-1.372-2.22-.259-4.555-1.138-4.555-5.065 0-1.119.39-2.033 1.029-2.75-.103-.26-.446-1.304.098-2.718 0 0 .84-.276 2.75 1.051A9.36 9.36 0 0 1 12 6.956a9.35 9.35 0 0 1 2.504.346c1.909-1.327 2.748-1.051 2.748-1.051.546 1.414.202 2.458.1 2.718.64.717 1.028 1.631 1.028 2.75 0 3.937-2.339 4.803-4.566 5.057.359.317.679.942.679 1.898 0 1.37-.012 2.475-.012 2.811 0 .275.18.594.688.493C19.138 20.623 22 16.782 22 12.253 22 6.59 17.523 2 12 2z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <button class="action-btn wechat-btn" id="wechat-copy-btn" type="button" data-wechat="A15234024959">
+              <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9.5 16.5c-4.1 0-7.5-2.8-7.5-6.25S5.4 4 9.5 4s7.5 2.8 7.5 6.25c0 .7-.14 1.37-.4 2"></path>
+                <path d="M4.5 15.2L3.5 18.5l3.3-1.2"></path>
+                <path d="M15.5 10.5c3.6 0 6.5 2.35 6.5 5.25 0 1.35-.62 2.58-1.65 3.5l.85 2.75-2.85-1.05c-.86.26-1.82.4-2.85.4-3.6 0-6.5-2.35-6.5-5.25s2.9-5.6 6.5-5.6z"></path>
+              </svg>
+              <span class="t-en">WeChat: <code class="wechat-code">A15234024959</code></span>
+              <span class="t-zh">微信：<code class="wechat-code">A15234024959</code></span>
+            </button>
+
+            <a class="action-btn action-btn--cv" href="./assets/Boyu_Wang_CV_EN.pdf" target="_blank" rel="noopener">
+              <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span>CV (EN)</span>
+            </a>
+
+            <a class="action-btn action-btn--cv" href="./assets/Boyu_Wang_CV_ZH.pdf" target="_blank" rel="noopener">
+              <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+              <span><span class="t-en">CV (ZH)</span><span class="t-zh">中文简历</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Custom Editorial Illustration (Robotic Arm & Blooming Flower integrated with Portrait) -->
+        <div class="hero-visual">
+          <div class="art-stage" id="hero-art-stage">
+            <!-- Back layer: Mist-blue halo & kinematic coordinate grid -->
+            <svg class="art-layer art-layer--back" viewBox="0 0 440 430" fill="none" aria-hidden="true">
+              <defs>
+                <radialGradient id="mistHalo" cx="56%" cy="48%" r="52%">
+                  <stop offset="0%" stop-color="#D7E6FA" stop-opacity="0.92" />
+                  <stop offset="62%" stop-color="#EAF2FC" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#F7F9FC" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="256" cy="218" r="188" fill="url(#mistHalo)" />
+              <circle cx="268" cy="216" r="184" stroke="#B7CDE8" stroke-width="1" stroke-dasharray="3 6" opacity="0.8" />
+              <circle cx="268" cy="216" r="158" stroke="#D1DFEF" stroke-width="1" opacity="0.6" />
+              <!-- Subtle coordinate crosshairs -->
+              <g stroke="#90ADD4" stroke-width="1" opacity="0.65">
+                <line x1="40" y1="78" x2="54" y2="78" />
+                <line x1="47" y1="71" x2="47" y2="85" />
+                <line x1="400" y1="358" x2="414" y2="358" />
+                <line x1="407" y1="351" x2="407" y2="365" />
+              </g>
+            </svg>
+
+            <!-- Middle layer: Seaside Portrait framed in an architectural arch -->
+            <div class="portrait-arch anim-portrait">
+              <img
+                src="./assets/Boyu_Wang_Portrait.jpg"
+                alt="Boyu Wang by the sea" data-alt-zh="王泊谕在海边"
+                class="portrait-img"
+                width="1920" height="1280" fetchpriority="high"
+              />
+              <div class="portrait-rim" aria-hidden="true"></div>
+            </div>
+
+            <!-- Front layer: Bespoke Articulated Robotic Arm & Warm-Orange Blooming Flower -->
+            <svg class="art-layer art-layer--front" viewBox="0 0 440 430" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="armBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3A528A" />
+                  <stop offset="100%" stop-color="#1E2F59" />
+                </linearGradient>
+                <linearGradient id="armForearm" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#2A4073" />
+                  <stop offset="55%" stop-color="#4A6FA9" />
+                  <stop offset="100%" stop-color="#6A92C8" />
+                </linearGradient>
+                <linearGradient id="trajGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E46F38" stop-opacity="0.9" />
+                  <stop offset="55%" stop-color="#6A92C8" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#2E4378" stop-opacity="0.2" />
+                </linearGradient>
+                <linearGradient id="petalOuter" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#F6A677" />
+                  <stop offset="100%" stop-color="#E0642C" />
+                </linearGradient>
+                <linearGradient id="petalInner" x1="50%" y1="0%" x2="50%" y2="100%">
+                  <stop offset="0%" stop-color="#FFE1CC" />
+                  <stop offset="100%" stop-color="#EE854F" />
+                </linearGradient>
+                <filter id="softDrop" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1A2B52" flood-opacity="0.16" />
+                </filter>
+              </defs>
+
+              <!-- Overhead kinematic world-model trajectory arc -->
+              <path
+                class="anim-trajectory"
+                d="M 192 50 C 254 14, 344 26, 392 86"
+                stroke="url(#trajGrad)"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-dasharray="5 5"
+              />
+              <circle class="anim-spark spark-1" cx="392" cy="86" r="3.5" fill="#6A92C8" />
+              <circle class="anim-spark spark-2" cx="298" cy="27" r="2.6" fill="#E46F38" />
+              <circle class="anim-spark spark-3" cx="412" cy="128" r="2.2" fill="#9BB8DF" />
+
+              <!-- Botanical Stem & Leaves (hugging the upper-left portrait rim) -->
+              <g class="hero-flower" filter="url(#softDrop)">
+                <path
+                  class="flower-stem"
+                  d="M 142 184 C 148 144, 166 106, 200 72"
+                  stroke="#36547F"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                />
+                <!-- Mist-sage leaves -->
+                <path
+                  class="flower-leaf leaf-1"
+                  d="M 157 137 C 138 134, 129 120, 134 109 C 148 111, 159 122, 157 137 Z"
+                  fill="#6A92C8"
+                  stroke="#F7F9FC"
+                  stroke-width="1.1"
+                />
+                <path
+                  class="flower-leaf leaf-2"
+                  d="M 173 108 C 186 116, 201 114, 206 103 C 194 96, 180 98, 173 108 Z"
+                  fill="#4C73AD"
+                  stroke="#F7F9FC"
+                  stroke-width="1.1"
+                />
+
+                <!-- Blooming Warm-Orange Flower Head centered at (200, 72) -->
+                <g class="flower-head">
+                  <!-- Outer 6 petals -->
+                  <g class="petal-ring petal-ring--outer">
+                    <path d="M200 72 C192 54, 194 40, 200 34 C206 40, 208 54, 200 72 Z" fill="url(#petalOuter)" transform="rotate(0 200 72)" />
+                    <path d="M200 72 C192 54, 194 40, 200 34 C206 40, 208 54, 200 72 Z" fill="url(#petalOuter)" transform="rotate(60 200 72)" />
+                    <path d="M200 72 C192 54, 194 40, 200 34 C206 40, 208 54, 200 72 Z" fill="url(#petalOuter)" transform="rotate(120 200 72)" />
+                    <path d="M200 72 C192 54, 194 40, 200 34 C206 40, 208 54, 200 72 Z" fill="url(#petalOuter)" transform="rotate(180 200 72)" />
+                    <path d="M200 72 C192 54, 194 40, 200 34 C206 40, 208 54, 200 72 Z" fill="url(#petalOuter)" transform="rotate(240 200 72)" />
+                    <path d="M200 72 C192 54, 194 40, 200 34 C206 40, 208 54, 200 72 Z" fill="url(#petalOuter)" transform="rotate(300 200 72)" />
+                  </g>
+                  <!-- Inner 6 luminous petals (offset 30 deg) -->
+                  <g class="petal-ring petal-ring--inner">
+                    <path d="M200 72 C194 59, 196 49, 200 45 C204 49, 206 59, 200 72 Z" fill="url(#petalInner)" transform="rotate(30 200 72)" />
+                    <path d="M200 72 C194 59, 196 49, 200 45 C204 49, 206 59, 200 72 Z" fill="url(#petalInner)" transform="rotate(90 200 72)" />
+                    <path d="M200 72 C194 59, 196 49, 200 45 C204 49, 206 59, 200 72 Z" fill="url(#petalInner)" transform="rotate(150 200 72)" />
+                    <path d="M200 72 C194 59, 196 49, 200 45 C204 49, 206 59, 200 72 Z" fill="url(#petalInner)" transform="rotate(210 200 72)" />
+                    <path d="M200 72 C194 59, 196 49, 200 45 C204 49, 206 59, 200 72 Z" fill="url(#petalInner)" transform="rotate(270 200 72)" />
+                    <path d="M200 72 C194 59, 196 49, 200 45 C204 49, 206 59, 200 72 Z" fill="url(#petalInner)" transform="rotate(330 200 72)" />
+                  </g>
+                  <!-- Deep indigo flower core with pollen dots -->
+                  <circle class="flower-core" cx="200" cy="72" r="7.5" fill="#253764" stroke="#FFF4EB" stroke-width="1.6" />
+                  <circle class="flower-core" cx="198" cy="70" r="1.4" fill="#FFD3B6" />
+                  <circle class="flower-core" cx="202.5" cy="71" r="1.2" fill="#FFD3B6" />
+                  <circle class="flower-core" cx="200" cy="74.5" r="1.2" fill="#FFD3B6" />
+                </g>
+              </g>
+
+              <!-- Articulated 6-DoF Robotic Arm (nested joint transforms for realistic kinematics) -->
+              <g class="robot-arm" filter="url(#softDrop)">
+                <!-- Base Pedestal -->
+                <rect x="40" y="378" width="76" height="14" rx="7" fill="#1D2C52" />
+                <rect x="52" y="366" width="52" height="14" rx="5" fill="#2E4378" />
+                <line x1="60" y1="385" x2="96" y2="385" stroke="#6A92C8" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+
+                <!-- Joint 1: Shoulder pivot at (78, 354) -->
+                <g class="arm-shoulder">
+                  <!-- Lower arm link (78, 354) -> (48, 224) -->
+                  <path
+                    d="M 65 352 L 38 228 C 36 218, 56 214, 59 224 L 91 348 Z"
+                    fill="url(#armBody)"
+                    stroke="#F7F9FC"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                  <!-- Subtle structural groove on lower link -->
+                  <line x1="74" y1="332" x2="53" y2="244" stroke="#7FA4D6" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+
+                  <!-- Joint 2: Elbow pivot at (48, 224) -->
+                  <g class="arm-elbow">
+                    <!-- Forearm link (48, 224) -> (126, 108) -->
+                    <path
+                      d="M 38 218 L 118 103 C 123 96, 136 104, 131 113 L 58 230 Z"
+                      fill="url(#armForearm)"
+                      stroke="#F7F9FC"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <line x1="59" y1="208" x2="115" y2="125" stroke="#DDEAF9" stroke-width="1.8" stroke-linecap="round" opacity="0.75" />
+
+                    <!-- Joint 3: Wrist & Parallel Gripper pivot at (126, 108) -->
+                    <g class="arm-wrist">
+                      <!-- Wrist collar -->
+                      <path
+                        d="M 122 100 L 146 84 C 151 81, 158 90, 153 95 L 130 114 Z"
+                        fill="#253764"
+                        stroke="#F7F9FC"
+                        stroke-width="1.3"
+                      />
+                      <!-- Parallel gripper fingers reaching softly toward the bloom -->
+                      <path
+                        d="M 149 85 L 160 72 L 171 71"
+                        stroke="#253764"
+                        stroke-width="3.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M 154 93 L 168 95 L 176 87"
+                        stroke="#253764"
+                        stroke-width="3.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <!-- Tactile warm-orange gripper pads -->
+                      <circle cx="171" cy="71" r="2.5" fill="#E46F38" />
+                      <circle cx="176" cy="87" r="2.5" fill="#E46F38" />
+                    </g>
+
+                    <!-- Wrist Bearing Cap -->
+                    <circle cx="126" cy="108" r="10.5" fill="#253764" stroke="#F7F9FC" stroke-width="1.6" />
+                    <circle cx="126" cy="108" r="5.5" fill="#EAF1FA" />
+                    <circle cx="126" cy="108" r="2.6" fill="#E46F38" />
+                  </g>
+
+                  <!-- Elbow Bearing Cap -->
+                  <circle cx="48" cy="224" r="13.5" fill="#253764" stroke="#F7F9FC" stroke-width="1.8" />
+                  <circle cx="48" cy="224" r="7.5" fill="#F7F9FC" />
+                  <circle cx="48" cy="224" r="3.6" fill="#6A92C8" />
+                </g>
+
+                <!-- Shoulder Bearing Cap -->
+                <circle cx="78" cy="354" r="15.5" fill="#1D2C52" stroke="#F7F9FC" stroke-width="2" />
+                <circle cx="78" cy="354" r="9" fill="#EAF1FA" />
+                <circle cx="78" cy="354" r="4.2" fill="#E46F38" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Discreet Replay Animation Control -->
+          <div class="art-footer">
+            <span class="art-caption">
+              <span class="t-en">Precision &amp; bloom · Robot learning</span>
+              <span class="t-zh">机械臂与花 · 具身智能与适应</span>
+            </span>
+            <button class="replay-btn" id="replay-intro" type="button">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span class="t-en">Replay intro</span>
+              <span class="t-zh">重播动画</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EDUCATION ==================== -->
+    <section class="content-section reveal" id="education" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+
+          <h2 class="section-title">
+            <span class="t-en">Education</span>
+            <span class="t-zh">教育背景</span>
+          </h2>
+        </div>
+
+        <article class="edu-card surface-card">
+          <div class="inst-logo-wrap" title="Southern University of Science and Technology">
+            <img
+              class="inst-logo"
+              src="./assets/logos/sustech.webp" width="112" height="112" loading="lazy"
+              alt="SUSTech official logo" data-alt-zh="南方科技大学校徽"
+
+            />
+          </div>
+
+          <div class="entry-body">
+            <div class="entry-top">
+              <div>
+                <h3 class="entry-title">
+                  <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">
+                    <span class="t-en">Southern University of Science and Technology (SUSTech)</span>
+                    <span class="t-zh">南方科技大学</span>
+                  </a>
+                </h3>
+                <p class="entry-subtitle">
+                  <span class="t-en">B.Eng. candidate · Shenzhen, China</span>
+                  <span class="t-zh">工学学士在读 · 广东深圳</span>
+                </p>
+              </div>
+              <span class="entry-date">
+                <span class="t-en">Sep 2024 – Jun 2028 (Expected)</span>
+                <span class="t-zh">2024.09 – 2028.06（预计）</span>
+              </span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SELECTED PUBLICATIONS ==================== -->
+    <section class="content-section reveal" id="publications" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+
+          <h2 class="section-title">
+            <span class="t-en">Selected Publications</span>
+            <span class="t-zh">精选论文</span>
+          </h2>
+        </div>
+
+        <article class="pub-card surface-card">
+          <figure class="pub-thumb">
+            <img src="./assets/DreamTraj_Framework.webp" width="900" height="440" loading="lazy"
+                 alt="DreamTraj method overview" data-alt-zh="DreamTraj 方法框架图" />
+            <figcaption>
+              <a href="https://whathappen0.github.io/DreamTraj/" target="_blank" rel="noopener">
+                <span class="t-en">Framework · DreamTraj project</span>
+                <span class="t-zh">方法框架 · DreamTraj 项目</span>
+              </a>
+            </figcaption>
+          </figure>
+
+          <div class="pub-body">
+            <div class="pub-meta">
+              <span class="venue-badge">
+                <span class="t-en">arXiv preprint, 2026</span>
+                <span class="t-zh">arXiv 预印本，2026</span>
+              </span>
+            </div>
+
+            <h3 class="pub-title">
+              <a href="https://whathappen0.github.io/DreamTraj/" target="_blank" rel="noopener">
+                DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents
+              </a>
+            </h3>
+
+            <p class="pub-authors">
+              Tongsheng Ding, Zhen Luo, Yixuan Yang, <strong class="author-self">Boyu Wang</strong>, Luyang Xie, Jinyu Yang, Feng Zheng
+            </p>
+
+            <p class="pub-summary">
+              <span class="t-en">Predicts 6-DoF object trajectories from the intermediate representations of a video diffusion model.</span>
+              <span class="t-zh">从视频扩散模型的中间表征生成物体的六自由度轨迹。</span>
+            </p>
+
+            <div class="link-chips">
+              <a class="chip-link" href="https://arxiv.org/abs/2608.00486" target="_blank" rel="noopener">
+                <span>arXiv</span>
+
+              </a>
+              <a class="chip-link" href="https://whathappen0.github.io/DreamTraj/" target="_blank" rel="noopener">
+                <span class="t-en">Project Page</span>
+                <span class="t-zh">项目主页</span>
+
+              </a>
+              <button class="chip-link chip-btn" type="button" id="bibtex-toggle" aria-expanded="false" aria-controls="dreamtraj-bibtex">
+                <span>BibTeX</span>
+              </button>
+            </div>
+
+            <div class="bibtex-box" id="dreamtraj-bibtex" hidden>
+              <div class="bibtex-head">
+                <span>BibTeX</span>
+                <button class="bibtex-copy" id="bibtex-copy" type="button">
+                  <span class="t-en">Copy</span>
+                  <span class="t-zh">复制</span>
+                </button>
+              </div>
+              <pre id="bibtex-content">@article{ding2026dreamtraj,
+  title   = {DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents},
+  author  = {Ding, Tongsheng and Luo, Zhen and Yang, Yixuan and Wang, Boyu and Xie, Luyang and Yang, Jinyu and Zheng, Feng},
+  journal = {arXiv preprint arXiv:2608.00486},
+  year    = {2026}
+}</pre>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 4. RESEARCH EXPERIENCE ==================== -->
+    <section class="content-section reveal" id="experience" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+
+          <h2 class="section-title">
+            <span class="t-en">Research Experience</span>
+            <span class="t-zh">科研经历</span>
+          </h2>
+        </div>
+
+        <div class="exp-list">
+          <!-- ScaleLab, SJTU -->
+          <article class="exp-card surface-card">
+            <div class="inst-logo-wrap" title="Shanghai Jiao Tong University">
+              <img
+                class="inst-logo"
+                src="./assets/logos/sjtu.webp" width="112" height="112" loading="lazy"
+                alt="Shanghai Jiao Tong University official logo" data-alt-zh="上海交通大学校徽"
+
+              />
+            </div>
+
+            <div class="entry-body">
+              <div class="entry-top">
+                <div>
+                  <h3 class="entry-title">
+                    <a href="https://scalelab-sjtu.github.io/" target="_blank" rel="noopener">ScaleLab</a>,
+                    <a href="https://www.sjtu.edu.cn/" target="_blank" rel="noopener">
+                      <span class="t-en">Shanghai Jiao Tong University</span>
+                      <span class="t-zh">上海交通大学</span>
+                    </a>
+                  </h3>
+                  <p class="entry-subtitle">
+                    <span class="t-en">
+                      Undergraduate Research Intern · Advisor:
+                      <a href="https://scalelab-sjtu.github.io/people.html" target="_blank" rel="noopener">Prof. Yao Mu</a>
+                    </span>
+                    <span class="t-zh">
+                      本科科研实习生 · 导师：<a href="https://scalelab-sjtu.github.io/people.html" target="_blank" rel="noopener">穆尧</a>
+                    </span>
+                  </p>
+                </div>
+                <span class="entry-date">
+                  <span class="t-en">Jul 2026 – Present</span>
+                  <span class="t-zh">2026.07 – 至今</span>
+                </span>
+              </div>
+
+              <ul class="exp-bullets b-en">
+                <li>
+                  <strong>Agentic World Action Models (ongoing):</strong> Build subtask segmentation and natural-language supervision pipelines for long-horizon robot demonstrations, aligning continuous trajectories with subtask-level language annotations.
+                </li>
+                <li>
+                  <strong>Policy Adaptation:</strong> Study RoboTTT-style test-time training and online policy adaptation on &pi;<sub>0.5</sub> during execution.
+                </li>
+              </ul>
+
+              <ul class="exp-bullets b-zh">
+                <li>
+                  <strong>Agentic WAM（在研）：</strong>为 Agentic World Action Model 研究构建长程机器人示范的子任务分段与语言标注流程，将连续轨迹转化为与子任务对齐的语言监督样本。
+                </li>
+                <li>
+                  <strong>策略适应：</strong>在 &pi;<sub>0.5</sub> 上探索 RoboTTT 风格的测试时训练与在线适应，评估视觉语言动作策略在执行过程中的在线更新。
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Feng Zheng's Group, SUSTech -->
+          <article class="exp-card surface-card">
+            <div class="inst-logo-wrap" title="Southern University of Science and Technology">
+              <img
+                class="inst-logo"
+                src="./assets/logos/sustech.webp" width="112" height="112" loading="lazy"
+                alt="SUSTech official logo" data-alt-zh="南方科技大学校徽"
+
+              />
+            </div>
+
+            <div class="entry-body">
+              <div class="entry-top">
+                <div>
+                  <h3 class="entry-title">
+                    <span class="t-en">
+                      <a href="https://sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">Feng Zheng’s Group</a>,
+                      <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">SUSTech</a>
+                    </span>
+                    <span class="t-zh">
+                      <a href="https://www.sustech.edu.cn/en/" target="_blank" rel="noopener">南方科技大学</a> ·
+                      <a href="https://sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">郑锋课题组</a>
+                    </span>
+                  </h3>
+                  <p class="entry-subtitle">
+                    <span class="t-en">
+                      Undergraduate Research Intern · Advisor:
+                      <a href="https://sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">Prof. Feng Zheng</a>
+                    </span>
+                    <span class="t-zh">
+                      本科科研实习生 · 导师：<a href="https://sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">郑锋</a>
+                    </span>
+                  </p>
+                </div>
+                <span class="entry-date">
+                  <span class="t-en">Mar 2026 – Jun 2026</span>
+                  <span class="t-zh">2026.03 – 2026.06</span>
+                </span>
+              </div>
+
+              <ul class="exp-bullets b-en">
+                <li>
+                  Reproduced feed-forward 3D Gaussian Splatting methods <strong>YoNoSplat</strong> and <strong>ReSplat</strong>, configuring training and evaluation pipelines on <strong>ScanNet++</strong> to compare 3D Gaussian reconstructions and novel-view rendering.
+                </li>
+              </ul>
+
+              <ul class="exp-bullets b-zh">
+                <li>
+                  复现前馈式三维高斯泼溅方法 <strong>YoNoSplat</strong> 与 <strong>ReSplat</strong>，在 <strong>ScanNet++</strong> 数据集上配置训练与验证流程，对比前馈式 3D 高斯重建与新视角渲染结果。
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SELECTED PROJECTS ==================== -->
+    <section class="content-section reveal" id="projects" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+
+          <h2 class="section-title">
+            <span class="t-en">Selected Projects</span>
+            <span class="t-zh">精选项目</span>
+          </h2>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Project 1: RoboTTT -->
+          <article class="project-card surface-card">
+            <div class="project-info">
+              <div class="project-header">
+                <div class="project-tags">
+                  <span class="tag-chip"><span class="t-en">Test-Time Training</span><span class="t-zh">测试时训练</span></span>
+                  <span class="tag-chip">&pi;<sub>0.5</sub></span>
+                  <span class="tag-chip"><span class="t-en">Simulation</span><span class="t-zh">仿真实验</span></span>
+                </div>
+                <span class="entry-date">2026</span>
+              </div>
+
+              <h3 class="project-title">
+                <span class="t-en">RoboTTT: Test-Time Adaptation of &pi;<sub>0.5</sub> Policies</span>
+                <span class="t-zh">RoboTTT：&pi;<sub>0.5</sub> 测试时适应</span>
+              </h3>
+
+              <p class="project-desc b-en">
+                Integrated action-only test-time training modules across all 18 layers of the &pi;<sub>0.5</sub> action expert (using OpenPI and RLinf), keeping the backbone frozen while updating fast weights at inference. Evaluated Frozen, Trained-Static, and Full-TTT on the simulated RoboTwin <code>adjust_bottle</code> task (5 random seeds &times; 100 episodes per condition).
+              </p>
+              <p class="project-desc b-zh">
+                基于 OpenPI 与 RLinf，在 &pi;<sub>0.5</sub> 的 18 层动作专家中接入 action-only TTT 模块，冻结主干并在推理时更新快权重。在 RoboTwin 的 <code>adjust_bottle</code> 仿真任务上比较 Frozen、Trained-Static 与 Full-TTT（每组 5 个随机种子 &times; 100 回合）。
+              </p>
+
+              <div class="link-chips">
+                <a class="chip-link" href="https://research.nvidia.com/labs/gear/robottt/" target="_blank" rel="noopener">
+                  <span class="t-en">Method Reference: NVIDIA RoboTTT</span>
+                  <span class="t-zh">方法参考：NVIDIA RoboTTT 原项目</span>
+
+                </a>
+              </div>
+            </div>
+
+            <!-- Results from the reproduction on RoboTwin adjust_bottle -->
+            <div class="project-media robottt-media">
+              <figure class="reference-frame">
+                <img src="./assets/RoboTTT_Reference.webp" width="840" height="472" loading="lazy"
+                     alt="Bimanual robot from the original RoboTTT project" data-alt-zh="RoboTTT 原项目中的双臂机器人" />
+                <figcaption>
+                  <a href="https://research.nvidia.com/labs/gear/robottt/" target="_blank" rel="noopener">
+                    <span class="t-en">Reference image · NVIDIA RoboTTT</span>
+                    <span class="t-zh">原项目配图 · NVIDIA RoboTTT</span>
+                  </a>
+                </figcaption>
+              </figure>
+              <div class="metric-panel" aria-label="RoboTwin adjust_bottle simulation benchmark" data-label-zh="RoboTwin adjust_bottle 仿真评测">
+                <div class="metric-panel-head">
+                  <span class="metric-kicker">
+                    <span class="t-en">RoboTwin · <code>adjust_bottle</code> (Sim)</span>
+                    <span class="t-zh">RoboTwin · <code>adjust_bottle</code> 仿真评测</span>
+                  </span>
+                  <span class="metric-sub">
+                    <span class="t-en">5 seeds &times; 100 episodes</span>
+                    <span class="t-zh">5 种子 &times; 100 回合</span>
+                  </span>
+                </div>
+
+                <div class="metric-bars">
+                  <div class="metric-row">
+                    <div class="metric-row-top">
+                      <span>Frozen</span>
+                      <strong>81.4%</strong>
+                    </div>
+                    <div class="metric-track">
+                      <div class="metric-fill metric-fill--base" style="--val: 81.4%"></div>
+                    </div>
+                  </div>
+
+                  <div class="metric-row">
+                    <div class="metric-row-top">
+                      <span>Trained-Static</span>
+                      <strong>81.4%</strong>
+                    </div>
+                    <div class="metric-track">
+                      <div class="metric-fill metric-fill--mid" style="--val: 81.4%"></div>
+                    </div>
+                  </div>
+
+                  <div class="metric-row">
+                    <div class="metric-row-top">
+                      <span>Full-TTT</span>
+                      <strong class="metric-accent">81.8%</strong>
+                    </div>
+                    <div class="metric-track">
+                      <div class="metric-fill metric-fill--accent" style="--val: 81.8%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="metric-note">
+                  <span class="t-en">End-of-episode success rate in simulation · 18-layer action-only TTT on &pi;<sub>0.5</sub>.</span>
+                  <span class="t-zh">仿真任务回合末成功率 · &pi;<sub>0.5</sub> 18 层动作专家 action-only TTT 评测。</span>
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: Gaussian Grouping (MyDesk Interactive 3-Image Gallery) -->
+          <article class="project-card project-card--stacked surface-card">
+            <div class="project-info">
+              <div class="project-header">
+                <div class="project-tags">
+                  <span class="tag-chip"><span class="t-en">3D Gaussian Splatting</span><span class="t-zh">3D 高斯泼溅</span></span>
+                  <span class="tag-chip"><span class="t-en">Team Reproduction</span><span class="t-zh">团队复现</span></span>
+                  <span class="tag-chip"><span class="t-en">Scene Editing</span><span class="t-zh">三维场景编辑</span></span>
+                </div>
+                <span class="entry-date">2026</span>
+              </div>
+
+              <h3 class="project-title">
+                <span class="t-en">Gaussian Grouping: 3D Instance Modeling &amp; Scene Editing</span>
+                <span class="t-zh">Gaussian Grouping：三维建模与编辑</span>
+              </h3>
+
+              <p class="project-desc b-en">
+                Team reproduction of the full pipeline from COLMAP camera pose estimation to 3D Gaussian Splatting and instance identity encoding on <strong>MyDesk</strong>, reconstructed from <strong>109 self-captured multi-view desktop photos</strong>. Evaluated instance selection, extraction, removal, and translation, and compared removal thresholds to study residual artifacts where objects and background share grouping boundaries.
+              </p>
+              <p class="project-desc b-zh">
+                团队复现项目：基于 <strong>109 张自采桌面多视角照片</strong>重建 MyDesk 场景，复现从 COLMAP 位姿估计到 3DGS 重建与实例身份编码的完整流程，测试实例选择、提取、移除与平移，并比较移除阈值以分析物体与背景分组混叠时的残留伪影。
+              </p>
+
+              <div class="link-chips">
+                <a class="chip-link" href="https://arxiv.org/abs/2312.00732" target="_blank" rel="noopener">
+                  <span class="t-en">Method Reference: Gaussian Grouping (arXiv)</span>
+                  <span class="t-zh">方法参考：Gaussian Grouping 原论文</span>
+
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive MyDesk Gallery + Lightbox -->
+            <div class="gallery-wrap" id="mydesk-gallery">
+              <div class="gallery-tabs" role="group" aria-label="MyDesk 3DGS Views" data-label-zh="MyDesk 三维场景视图">
+                <button class="gallery-tab is-active" type="button" aria-pressed="true" data-slide="0">
+
+                  <span class="t-en">MyDesk Scene</span>
+                  <span class="t-zh">MyDesk 场景重建</span>
+                </button>
+                <button class="gallery-tab" type="button" aria-pressed="false" data-slide="1">
+
+                  <span class="t-en">Instance Selection</span>
+                  <span class="t-zh">实例高亮选择</span>
+                </button>
+                <button class="gallery-tab" type="button" aria-pressed="false" data-slide="2">
+
+                  <span class="t-en">Object Extraction</span>
+                  <span class="t-zh">三维实例提取</span>
+                </button>
+              </div>
+
+              <div class="gallery-stage">
+                <button class="gallery-open-btn" id="gallery-zoom-btn" type="button" aria-label="Inspect image in full screen" data-label-zh="查看大图">
+                  <img
+                    id="gallery-main-img"
+                    src="./assets/MyDesk_Scene.webp"
+                    alt="MyDesk 3D Gaussian Splatting reconstructed scene"
+                    loading="lazy"
+                  />
+                  <span class="zoom-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"></circle>
+                      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      <line x1="11" y1="8" x2="11" y2="14"></line>
+                      <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span class="t-en">Click to inspect</span>
+                    <span class="t-zh">点击查看大图</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="gallery-footer">
+                <p class="gallery-caption" id="gallery-caption">
+                  <span class="t-en">Reconstructed MyDesk 3DGS scene built from 109 self-captured desktop photos.</span>
+                  <span class="t-zh">基于 109 张自采桌面照片重建的 MyDesk 3DGS 场景渲染。</span>
+                </p>
+
+                <div class="gallery-thumbs">
+                  <button class="thumb-btn is-active" type="button" data-slide="0" aria-label="View MyDesk Scene" data-label-zh="查看 MyDesk 场景">
+                    <img src="./assets/MyDesk_Scene.webp" alt="" loading="lazy" />
+                  </button>
+                  <button class="thumb-btn" type="button" data-slide="1" aria-label="View Instance Selection" data-label-zh="查看实例选择">
+                    <img src="./assets/MyDesk_Selection.webp" alt="" loading="lazy" />
+                  </button>
+                  <button class="thumb-btn" type="button" data-slide="2" aria-label="View Object Extraction" data-label-zh="查看实例提取">
+                    <img src="./assets/MyDesk_Extraction.webp" alt="" loading="lazy" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Isaac Sim Dual-Arm Burn-Wound Robotics Simulation -->
+          <article class="project-card surface-card">
+            <div class="project-info">
+              <div class="project-header">
+                <div class="project-tags">
+                  <span class="tag-chip">Isaac Sim</span>
+                  <span class="tag-chip"><span class="t-en">Dual UR5e</span><span class="t-zh">双 UR5e</span></span>
+                  <span class="tag-chip"><span class="t-en">Course Team Project</span><span class="t-zh">仿真课程项目</span></span>
+                </div>
+                <span class="entry-date">2026</span>
+              </div>
+
+              <h3 class="project-title">
+                <span class="t-en">Isaac Sim: Dual-Arm Burn-Wound Robotics Simulation</span>
+                <span class="t-zh">Isaac Sim：烧伤诊疗双臂机器人仿真</span>
+              </h3>
+
+              <p class="project-desc b-en">
+                In this course team project, I worked on the kinematics, planning, and control of two UR5e arms. The Isaac Sim demo shows how we turn an RGB-D target into an end-effector pose and align the arms using inverse kinematics and trajectory tracking.
+              </p>
+              <p class="project-desc b-zh">
+                仿真课程团队项目。本人承担双 UR5e 机械臂的运动学、轨迹规划与运动控制，将 RGB-D 目标定位结果映射到机械臂坐标系，结合逆运动学与轨迹跟踪实现仿真环境下的末端对准流程。
+              </p>
+            </div>
+
+            <div class="project-media">
+              <figure class="video-frame">
+                <video
+                  class="demo-video"
+                  src="./assets/Isaac_Sim_Dual_Arm_Demo.mp4"
+                  poster="./assets/Isaac_Sim_Poster.webp"
+                  controls
+                  muted
+                  playsinline
+                  preload="metadata"
+                >
+                  Your browser does not support HTML5 video playback.
+                </video>
+                <figcaption class="video-caption">
+                  <span class="t-en">Simulation Demo · Dual-UR5e RGB-D alignment in Isaac Sim (course project)</span>
+                  <span class="t-zh">仿真演示 · Isaac Sim 双 UR5e 目标定位与末端对准（课程项目）</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. SELECTED HONORS ==================== -->
+    <section class="content-section reveal" id="honors" tabindex="-1">
+      <div class="container">
+        <div class="section-head">
+
+          <h2 class="section-title">
+            <span class="t-en">Selected Honors</span>
+            <span class="t-zh">荣誉奖项</span>
+          </h2>
+        </div>
+
+        <div class="honors-list surface-card">
+          <div class="honor-item">
+            <span class="honor-year">2025</span>
+            <div class="honor-text">
+              <span class="t-en">First-Class Residential College Scholarship, SUSTech</span>
+              <span class="t-zh">南方科技大学书院一等奖学金</span>
+            </div>
+          </div>
+
+          <div class="honor-item">
+            <span class="honor-year">2024</span>
+            <div class="honor-text">
+              <span class="t-en">Second-Class Residential College Scholarship, SUSTech</span>
+              <span class="t-zh">南方科技大学书院二等奖学金</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">
+        <span class="t-en">&copy; 2026 Boyu Wang</span>
+        <span class="t-zh">&copy; 2026 王泊谕</span>
+      </p>
+      <div class="footer-links">
+        <a href="mailto:12411816@mail.sustech.edu.cn">Email</a>
+        <a href="https://github.com/boyu-wang2024" target="_blank" rel="noopener">GitHub</a>
+        <a href="./assets/Boyu_Wang_CV_EN.pdf" target="_blank" rel="noopener">CV (EN)</a>
+        <a href="./assets/Boyu_Wang_CV_ZH.pdf" target="_blank" rel="noopener"><span class="t-en">CV (ZH)</span><span class="t-zh">中文简历</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-screen Lightbox for MyDesk Gallery -->
+  <dialog class="lightbox" id="lightbox" aria-label="Image viewer" data-label-zh="图像查看器">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close" data-label-zh="关闭">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <button class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" type="button" aria-label="Previous image" data-label-zh="上一张">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" alt="" />
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
+
+      <button class="lightbox-nav lightbox-nav--next" id="lightbox-next" type="button" aria-label="Next image" data-label-zh="下一张">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification (WeChat copy / BibTeX copy / Reduced motion hint) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
