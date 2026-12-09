@@ -1,417 +1,417 @@
-/* ==========================================================================
-   Boyu Wang · Academic Homepage Interactions
-   - EN / ZH toggle (default English, remembers session preference)
-   - ~1.2s non-blocking first-visit entrance animation + manual replay
-     + same-tab refresh guard + prefers-reduced-motion respect
-   - WeChat one-click copy & DreamTraj BibTeX copy
-   - MyDesk 3-image gallery + keyboard-accessible Lightbox
-   - Active section highlight & mobile drawer
-   ========================================================================== */
-
+/* Boyu Wang · homepage interactions
+   语言切换、手机菜单、入场动画、微信复制、BibTeX、图集与灯箱。一般无需修改。 */
 (function () {
   'use strict';
-
   var root = document.documentElement;
-  var reduceMotionQuery = window.matchMedia
-    ? window.matchMedia('(prefers-reduced-motion: reduce)')
-    : { matches: false };
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var lang = function () { return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en'; };
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var store = {
+    get: function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } },
+    set: function (s, k, v) { try { window[s].setItem(k, v); } catch (e) {} }
+  };
 
-  function isReducedMotion() {
-    return Boolean(reduceMotionQuery && reduceMotionQuery.matches);
+  /* ---------- language ---------- */
+  $$('img[data-alt-zh]').forEach(function (img) { img.setAttribute('data-alt-en', img.getAttribute('alt') || ''); });
+
+  function applyLang(l) {
+    root.setAttribute('data-lang', l);
+    root.setAttribute('lang', l === 'zh' ? 'zh-CN' : 'en');
+    $$('img[data-alt-zh]').forEach(function (img) { img.setAttribute('alt', img.getAttribute('data-alt-' + l)); });
+    var cap = $('.gallery-cap');
+    if (cap) cap.textContent = cap.getAttribute('data-cap-' + l);
+    document.title = l === 'zh' ? '王泊谕 · 个人学术主页' : 'Boyu Wang · Academic Homepage';
   }
-
-  function getLang() {
-    return root.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
-  }
-
-  /* ------------------------------------------------------------------------
-     1. Toast Feedback
-     ------------------------------------------------------------------------ */
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-
-  function showToast(enMsg, zhMsg) {
-    if (!toastEl) return;
-    toastEl.textContent = getLang() === 'zh' ? zhMsg : enMsg;
-    toastEl.classList.add('is-shown');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toastEl.classList.remove('is-shown');
-    }, 2400);
-  }
-
-  /* ------------------------------------------------------------------------
-     2. Bilingual Toggle (EN default / ZH switch)
-     ------------------------------------------------------------------------ */
-  var langToggleBtn = document.getElementById('lang-toggle');
-  var translatable = Array.from(document.querySelectorAll('[data-label-zh], [data-alt-zh]'), function (element) {
-    var attribute = element.hasAttribute('data-label-zh') ? 'aria-label' : 'alt';
-    return { element: element, attribute: attribute, en: element.getAttribute(attribute), zh: element.dataset.labelZh || element.dataset.altZh };
+  applyLang(lang());
+  $('#lang-toggle').addEventListener('click', function () {
+    var next = lang() === 'en' ? 'zh' : 'en';
+    applyLang(next);
+    store.set('localStorage', 'boyu_lang', next);
   });
 
-  function applyLanguage(lang, persist) {
-    var normalized = lang === 'zh' ? 'zh' : 'en';
-    root.setAttribute('data-lang', normalized);
-    root.setAttribute('lang', normalized === 'zh' ? 'zh-CN' : 'en');
-    document.title =
-      normalized === 'zh'
-        ? '王泊谕 · 个人学术主页'
-        : 'Boyu Wang · Academic Homepage';
+  /* ---------- header: scrolled state, mobile menu, active link ---------- */
+  var header = $('.site-header');
+  var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-    if (persist) {
-      try {
-        sessionStorage.setItem('boyu_lang', normalized);
-      } catch (e) {
-        /* ignore */
-      }
+  var nav = $('#site-nav'), menuBtn = $('#menu-btn');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  $$('a', nav).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('is-open') && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+  });
+
+  var links = $$('a', nav);
+  var ind = $('.nav-ind', nav);
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var activeLink = null;
+  function moveInd(a) {
+    if (!ind || !a || !a.offsetWidth) return;
+    ind.style.setProperty('--x', (a.offsetLeft + a.offsetWidth / 2 - 9) + 'px');
+    ind.classList.add('is-on');
+  }
+  function markActive() {
+    var y = window.scrollY + window.innerHeight * 0.3, current = sections[0];
+    sections.forEach(function (s) { if (s && s.offsetTop <= y) current = s; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    links.forEach(function (a, i) {
+      var on = sections[i] === current;
+      a.classList.toggle('is-active', on);
+      if (on) { a.setAttribute('aria-current', 'true'); activeLink = a; } else a.removeAttribute('aria-current');
+    });
+    if (!nav.matches(':hover')) moveInd(activeLink);
+  }
+  links.forEach(function (a) { a.addEventListener('mouseenter', function () { moveInd(a); }); });
+  nav.addEventListener('mouseleave', function () { moveInd(activeLink); });
+
+  var progress = $('.progress');
+  function onProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.setProperty('--p', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : 0);
+  }
+  window.addEventListener('scroll', function () { markActive(); onProgress(); }, { passive: true });
+  window.addEventListener('resize', function () { markActive(); onProgress(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markActive);
+  markActive(); onProgress();
+
+  /* ---------- scroll reveal (fails open) ---------- */
+  var reveals = $$('.reveal').concat($$('.section'), $$('.site-footer'));
+  var onReveal = [];
+  function revealed(el) {
+    if (el.classList.contains('is-in')) return;
+    el.classList.add('is-in');
+    onReveal.forEach(function (fn) { fn(el); });
+  }
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    reveals.forEach(revealed);
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { revealed(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
+    reveals.forEach(function (el) { io.observe(el); });
+    // safety net: anything above the viewport (e.g. after an anchor jump) is shown
+    window.addEventListener('scroll', function () {
+      reveals.forEach(function (el) { if (el.getBoundingClientRect().top < window.innerHeight) revealed(el); });
+    }, { passive: true });
+  }
+
+  /* =========================================================
+     Hero robotic arm — a small kinematic chain.
+     j1 = shoulder, j2 = elbow, j3 = wrist (degrees, relative to parent).
+     Intro: unfold from START to REST. Afterwards: gentle idle motion,
+     a slight lean toward the pointer, and a tracer gliding along the 6-DoF path.
+     ========================================================= */
+  var J = ['j1', 'j2', 'j3'].map(function (id) { return document.getElementById(id); });
+  var flower = $('#flower'), fingerL = $('#finger-l'), fingerR = $('#finger-r');
+  var REST = [-10.5, 38.9, 0];
+  var START = [-30, 78, -42];
+  var q = REST.slice(), fAng = 0, grip = 0;
+  var qOut = [$('#q1'), $('#q2'), $('#q3')];
+  var fmt = function (v) { return (v < 0 ? '−' : '') + Math.abs(v).toFixed(1) + '°'; };
+
+  function setPose() {
+    for (var i = 0; i < 3; i++) J[i].setAttribute('transform', 'rotate(' + q[i].toFixed(2) + ')');
+    flower.setAttribute('transform', 'rotate(' + fAng.toFixed(2) + ' 0 -50)');
+    fingerL.setAttribute('transform', 'translate(' + (-grip).toFixed(2) + ' 0)');
+    fingerR.setAttribute('transform', 'translate(' + grip.toFixed(2) + ' 0)');
+  }
+  var lastReadout = 0;
+  function setReadout(now) {
+    if (now - lastReadout < 90) return;
+    lastReadout = now;
+    for (var i = 0; i < 3; i++) qOut[i].textContent = fmt(q[i]);
+  }
+
+  var easeOutBack = function (x) { var c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+  var easeInOut = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+  var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  var heroEl = $('#about'), artEl = $('#hero-art');
+  heroEl.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var r = artEl.getBoundingClientRect();
+    pointer.tx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+    pointer.ty = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+  });
+  heroEl.addEventListener('pointerleave', function () { pointer.tx = 0; pointer.ty = 0; });
+
+  // trajectory tracer
+  var path = $('#traj-path'), tracer = $('#tracer'), poses = $$('.pose');
+  var L = path.getTotalLength();
+  var poseLen = poses.map(function (g) {
+    var m = /translate\(([\d.]+)[ ,]+([\d.]+)\)/.exec(g.getAttribute('transform')), best = 0, bd = 1e9;
+    for (var s = 0; s <= L; s += 2) {
+      var p = path.getPointAtLength(s), d = Math.pow(p.x - m[1], 2) + Math.pow(p.y - m[2], 2);
+      if (d < bd) { bd = d; best = s; }
     }
-    translatable.forEach(function (item) {
-      item.element.setAttribute(item.attribute, item[normalized]);
-    });
-    syncGalleryCaption();
-    syncLightboxCaption();
+    return best;
+  });
+  var TRACE_EVERY = 7.5, TRACE_DUR = 2.6, traceT0 = 0;
+  function updateTracer(now) {
+    var ph = (now / 1000 - traceT0) % TRACE_EVERY;
+    if (now / 1000 < traceT0 || ph > TRACE_DUR) {
+      tracer.setAttribute('opacity', '0');
+      poses.forEach(function (g) { g.classList.remove('hit'); });
+      return;
+    }
+    var u = easeInOut(ph / TRACE_DUR), len = u * L, p = path.getPointAtLength(len);
+    tracer.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+    var fade = Math.min(1, ph / .2, (TRACE_DUR - ph) / .35);
+    tracer.setAttribute('opacity', fade.toFixed(2));
+    poses.forEach(function (g, i) { g.classList.toggle('hit', Math.abs(len - poseLen[i]) < 14); });
   }
 
-  if (langToggleBtn) {
-    langToggleBtn.addEventListener('click', function () {
-      applyLanguage(getLang() === 'en' ? 'zh' : 'en', true);
-      if (new URLSearchParams(location.search).has('lang')) {
-        var url = new URL(location.href);
-        url.searchParams.set('lang', getLang());
-        try { history.replaceState(null, '', url.href); } catch (error) { /* file:// may disallow URL changes */ }
-      }
-    });
+  var intro = { on: false, t0: 0 };
+  function startIntro(now) {
+    intro.on = true; intro.t0 = now;
+    traceT0 = now / 1000 + 1.6;
+    q = START.slice(); grip = 3; fAng = 0; setPose();
   }
 
-  /* ------------------------------------------------------------------------
-     3. First-Visit ~1.2s Entrance Animation & Replay Control
-     ------------------------------------------------------------------------ */
-  var introFinishTimer = null;
-
-  function playIntroAnimation() {
-    clearTimeout(introFinishTimer);
-    root.classList.remove('intro-playing');
-    root.classList.add('intro-pending');
-
-    // Force style recalculation so keyframes restart cleanly
-    void root.offsetWidth;
-
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () {
-        root.classList.remove('intro-pending');
-        root.classList.add('intro-playing');
-        introFinishTimer = setTimeout(function () {
-          root.classList.remove('intro-playing');
-        }, 1320);
-      });
-    });
-  }
-
-  // Auto-play ONLY on first visit in this tab when motion is allowed
-  if (root.classList.contains('intro-pending')) {
-    if (isReducedMotion()) {
-      root.classList.remove('intro-pending');
+  var heroVisible = true, lastT = 0;
+  function tickArm(now) {
+    var t = now / 1000, dt = Math.min(.05, (now - (lastT || now)) / 1000);
+    lastT = now;
+    pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 3);
+    pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 3);
+    var target = [
+      REST[0] + 1.1 * Math.sin(t * .55) - pointer.x * 1.2 + pointer.y * .8,
+      REST[1] + 1.8 * Math.sin(t * .8 + 1) + pointer.x * 1.5 - pointer.y * 2.5,
+      REST[2] + 3.2 * Math.sin(t * 1.05 + 2) + pointer.x * 6 - pointer.y * 2.5
+    ];
+    var fTarget = 3.5 * Math.sin(t * 1.3 + .5) + pointer.x * 4;
+    if (intro.on) {
+      var p = Math.min(1, (now - intro.t0) / 1100), k = easeOutBack(p);
+      for (var i = 0; i < 3; i++) q[i] = START[i] + (target[i] - START[i]) * k;
+      grip = 3 * (1 - Math.min(1, p * 1.6));
+      fAng = fTarget * p;
+      if (p >= 1) intro.on = false;
     } else {
-      try {
-        sessionStorage.setItem('boyu_intro_played', '1');
-      } catch (e) {
-        /* ignore */
-      }
-      playIntroAnimation();
+      var a = Math.min(1, dt * 4);
+      for (var j = 0; j < 3; j++) q[j] += (target[j] - q[j]) * a;
+      fAng += (fTarget - fAng) * a;
+      grip += (0 - grip) * a;
     }
+    setPose(); setReadout(now); updateTracer(now);
   }
 
-  var replayBtn = document.getElementById('replay-intro');
-  if (replayBtn) {
-    replayBtn.addEventListener('click', function () {
-      if (isReducedMotion()) {
-        showToast(
-          'Reduced motion is enabled in your system settings.',
-          '您的系统已开启“减少动态效果”，已跳过动画播放。'
-        );
-        return;
-      }
-      playIntroAnimation();
-    });
+  /* footer mini arm: unfolds when the footer comes into view, then idles */
+  var M = ['m1', 'm2', 'm3'].map(function (id) { return document.getElementById(id); });
+  var M_REST = [20, 62, -20], M_FOLD = [-34, 128, -70];
+  var mq = M_REST.slice(), mini = { on: false, t0: 0, visible: false, wave: 0 };
+  var footerSig = $('.footer-sig');
+  function setMini() { for (var i = 0; i < 3; i++) M[i].setAttribute('transform', 'rotate(' + mq[i].toFixed(2) + ')'); }
+  function tickMini(now) {
+    var t = now / 1000;
+    var w = mini.wave ? Math.max(0, 1 - (now - mini.wave) / 1400) : 0;
+    var target = [
+      M_REST[0] + 1.5 * Math.sin(t * .7),
+      M_REST[1] + 2.5 * Math.sin(t * .9 + 1) - 14 * Math.sin(w * Math.PI),
+      M_REST[2] + 4 * Math.sin(t * 1.2) + 18 * Math.sin(w * Math.PI * 3) * w
+    ];
+    if (mini.on) {
+      var p = Math.min(1, (now - mini.t0) / 1200), k = easeOutBack(p);
+      for (var i = 0; i < 3; i++) mq[i] = M_FOLD[i] + (target[i] - M_FOLD[i]) * k;
+      if (p >= 1) mini.on = false;
+    } else {
+      for (var j = 0; j < 3; j++) mq[j] += (target[j] - mq[j]) * .12;
+    }
+    setMini();
   }
 
-  /* ------------------------------------------------------------------------
-     4. Mobile Navigation Drawer
-     ------------------------------------------------------------------------ */
-  var menuToggle = document.getElementById('menu-toggle');
-  var mobileDrawer = document.getElementById('mobile-drawer');
+  var rafId = 0;
+  function loop(now) {
+    rafId = 0;
+    if (document.hidden) return;
+    if (heroVisible) tickArm(now);
+    if (mini.visible) tickMini(now);
+    if (heroVisible || mini.visible) rafId = requestAnimationFrame(loop);
+  }
+  function kick() { if (!rafId && !reduceMotion) { lastT = 0; rafId = requestAnimationFrame(loop); } }
 
-  if (menuToggle && mobileDrawer) {
-    mobileDrawer.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        mobileDrawer.hidden = true;
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.focus();
-      }
-    });
-    menuToggle.addEventListener('click', function () {
-      var expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!expanded));
-      mobileDrawer.hidden = expanded;
-    });
-
-    mobileDrawer.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        menuToggle.setAttribute('aria-expanded', 'false');
-        mobileDrawer.hidden = true;
-        var target = document.getElementById(link.hash.slice(1));
-        if (target) target.focus({ preventScroll: true });
-      });
-    });
+  if (!reduceMotion) {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; if (heroVisible) kick(); }).observe(heroEl);
+      new IntersectionObserver(function (en) {
+        mini.visible = en[0].isIntersecting;
+        if (mini.visible && !mini.started) { mini.started = true; mini.on = true; mini.t0 = performance.now(); mq = M_FOLD.slice(); setMini(); }
+        if (mini.visible) kick();
+      }).observe(footerSig);
+    }
+    footerSig.addEventListener('pointerenter', function () { mini.wave = performance.now(); });
+    document.addEventListener('visibilitychange', kick);
   }
 
-  /* ------------------------------------------------------------------------
-     5. Clipboard Helper (WeChat Copy & BibTeX Copy)
-     ------------------------------------------------------------------------ */
-  function copyText(text, onSuccess, onFailure) {
+  /* ---------- intro: once per tab, replayable ---------- */
+  var introTimer;
+  function endIntroLater() {
+    clearTimeout(introTimer);
+    introTimer = setTimeout(function () { root.classList.remove('intro'); }, 1800);
+  }
+  if (root.classList.contains('intro')) {
+    store.set('sessionStorage', 'boyu_intro', '1');
+    startIntro(performance.now());
+    endIntroLater();
+  } else {
+    traceT0 = performance.now() / 1000 + .8;
+  }
+  kick();
+  $('#replay').addEventListener('click', function () {
+    if (reduceMotion) return;
+    root.classList.remove('intro');
+    void root.offsetWidth; // restart CSS animations
+    root.classList.add('intro');
+    startIntro(performance.now());
+    endIntroLater();
+    kick();
+  });
+
+  /* ---------- copy helpers ---------- */
+  function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(onSuccess, function () {
-        fallbackCopy(text, onSuccess, onFailure);
-      });
-    } else {
-      fallbackCopy(text, onSuccess, onFailure);
+      return navigator.clipboard.writeText(text);
     }
-  }
-
-  function fallbackCopy(text, onSuccess, onFailure) {
-    var area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    var active = document.activeElement;
-    document.body.appendChild(area);
-    area.select();
-    var copied = false;
-    try { copied = document.execCommand('copy'); } catch (error) { /* clipboard unavailable */ }
-    area.remove();
-    if (active && typeof active.focus === 'function') active.focus({ preventScroll: true });
-    if (copied) onSuccess();
-    else if (onFailure) onFailure();
-  }
-
-  var wechatBtn = document.getElementById('wechat-copy-btn');
-  if (wechatBtn) {
-    wechatBtn.addEventListener('click', function () {
-      var id = wechatBtn.getAttribute('data-wechat');
-      copyText(id, function () {
-        showToast(
-          'Copied WeChat ID: ' + id,
-          '已复制微信号：' + id
-        );
-      }, function () {
-        showToast('Copy manually: ' + id, '请手动复制：' + id);
-      });
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
     });
   }
-
-  var bibtexToggle = document.getElementById('bibtex-toggle');
-  var bibtexBox = document.getElementById('dreamtraj-bibtex');
-  var bibtexCopy = document.getElementById('bibtex-copy');
-  var bibtexContent = document.getElementById('bibtex-content');
-
-  if (bibtexToggle && bibtexBox) {
-    bibtexToggle.addEventListener('click', function () {
-      var isOpen = !bibtexBox.hidden;
-      bibtexBox.hidden = isOpen;
-      bibtexToggle.setAttribute('aria-expanded', String(!isOpen));
-    });
+  var toast = $('#toast'), toastTimer;
+  function showToast(msg, warn, sticky) {
+    toast.textContent = msg;
+    toast.classList.toggle('is-warn', !!warn);
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, sticky ? 9000 : 2400);
   }
 
-  if (bibtexCopy && bibtexContent) {
-    bibtexCopy.addEventListener('click', function () {
-      copyText(bibtexContent.textContent.trim(), function () {
-        showToast('BibTeX copied to clipboard.', 'BibTeX 已复制到剪贴板。');
-      }, function () {
-        var range = document.createRange();
-        range.selectNodeContents(bibtexContent);
-        var selection = window.getSelection();
-        if (selection) { selection.removeAllRanges(); selection.addRange(range); }
-        showToast('Select and copy the BibTeX text.', '请手动复制 BibTeX 文本。');
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. MyDesk 3-Image Interactive Gallery & Lightbox
-     ------------------------------------------------------------------------ */
-  var slides = [
-    {
-      src: './assets/MyDesk_Scene.webp',
-      alt: 'MyDesk reconstructed 3D Gaussian Splatting scene',
-      en: 'Reconstructed MyDesk 3DGS scene built from 109 self-captured multi-view desktop photos.',
-      zh: '基于 109 张自采桌面多视角照片重建的 MyDesk 3DGS 场景渲染。'
-    },
-    {
-      src: './assets/MyDesk_Selection.webp',
-      alt: 'MyDesk instance selection comparison',
-      en: 'Instance selection: original 3DGS render (left) vs. target book highlighted via instance identity encoding (right).',
-      zh: '实例选择对比：原始 3DGS 渲染（左）与基于实例身份编码高亮的目标书本（右）。'
-    },
-    {
-      src: './assets/MyDesk_Extraction.webp',
-      alt: 'MyDesk clean 3D object extraction comparison',
-      en: 'Clean object extraction: original render (left) vs. isolated 3D target instance extracted from the scene (right).',
-      zh: '三维实例提取对比：原始场景渲染（左）与干净提取出的目标三维实例（右）。'
-    }
-  ];
-
-  var currentSlide = 0;
-  var mainImg = document.getElementById('gallery-main-img');
-  var captionEl = document.getElementById('gallery-caption');
-  var tabButtons = document.querySelectorAll('.gallery-tab');
-  var thumbButtons = document.querySelectorAll('.thumb-btn');
-
-  function syncGalleryCaption() {
-    if (!captionEl) return;
-    var item = slides[currentSlide];
-    captionEl.textContent = item[getLang()];
-    if (mainImg) mainImg.alt = getLang() === 'zh' ? item.zh : item.alt;
-  }
-
-  function setSlide(index) {
-    currentSlide = (index + slides.length) % slides.length;
-    var item = slides[currentSlide];
-    if (mainImg) {
-      mainImg.src = item.src;
-      mainImg.alt = item.alt;
-    }
-    tabButtons.forEach(function (btn, idx) {
-      var active = idx === currentSlide;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', String(active));
-    });
-    thumbButtons.forEach(function (btn, idx) {
-      btn.classList.toggle('is-active', idx === currentSlide);
-      btn.setAttribute('aria-pressed', String(idx === currentSlide));
-    });
-    syncGalleryCaption();
-  }
-
-  tabButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setSlide(Number(btn.getAttribute('data-slide')) || 0);
+  var wechat = $('#wechat-btn');
+  wechat.addEventListener('click', function () {
+    var id = wechat.getAttribute('data-wechat');
+    copyText(id).then(function () {
+      showToast(lang() === 'zh' ? '已复制微信号：' + id : 'WeChat ID copied: ' + id);
+    }, function () {
+      showToast(lang() === 'zh' ? '无法自动复制，请手动复制：' + id : 'Couldn’t copy automatically — WeChat ID: ' + id, true, true);
     });
   });
 
-  thumbButtons.forEach(function (btn) {
+  /* ---------- BibTeX ---------- */
+  $$('[data-bib-toggle]').forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
     btn.addEventListener('click', function () {
-      setSlide(Number(btn.getAttribute('data-slide')) || 0);
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+    });
+    var copyBtn = $('[data-copy-bib]', panel);
+    copyBtn.addEventListener('click', function () {
+      var label = copyBtn.innerHTML;
+      copyText($('code', panel).textContent).then(function () {
+        copyBtn.textContent = lang() === 'zh' ? '已复制' : 'Copied';
+      }, function () {
+        copyBtn.textContent = lang() === 'zh' ? '请手动选择复制' : 'Select to copy';
+      });
+      setTimeout(function () { copyBtn.innerHTML = label; }, 1800);
     });
   });
 
-  // Lightbox controls
-  var lightbox = document.getElementById('lightbox');
-  var lightboxImg = document.getElementById('lightbox-img');
-  var lightboxCap = document.getElementById('lightbox-caption');
-  var zoomBtn = document.getElementById('gallery-zoom-btn');
-  var closeBtn = document.getElementById('lightbox-close');
-  var prevBtn = document.getElementById('lightbox-prev');
-  var nextBtn = document.getElementById('lightbox-next');
+  /* ---------- MyDesk gallery ---------- */
+  $$('[data-gallery]').forEach(function (g) {
+    var main = $('.gallery-main', g), img = $('img', main), cap = $('.gallery-cap', g);
+    var thumbs = $$('.thumb', g);
+    function select(i) {
+      var t = thumbs[i];
+      thumbs.forEach(function (x, j) { x.setAttribute('aria-selected', j === i ? 'true' : 'false'); });
+      img.src = t.getAttribute('data-src');
+      img.setAttribute('data-alt-en', t.getAttribute('data-alt-en'));
+      img.setAttribute('data-alt-zh', t.getAttribute('data-alt-zh'));
+      img.alt = t.getAttribute('data-alt-' + lang());
+      cap.setAttribute('data-cap-en', t.getAttribute('data-cap-en'));
+      cap.setAttribute('data-cap-zh', t.getAttribute('data-cap-zh'));
+      cap.textContent = t.getAttribute('data-cap-' + lang());
+      main.setAttribute('data-index', String(i));
+    }
+    thumbs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          var n = (i + (e.key === 'ArrowRight' ? 1 : thumbs.length - 1)) % thumbs.length;
+          select(n); thumbs[n].focus();
+        }
+      });
+    });
+  });
 
-  function syncLightboxCaption() {
-    if (!lightbox || !lightbox.open || !lightboxCap) return;
-    var item = slides[currentSlide];
-    lightboxCap.textContent = item[getLang()];
-    if (lightboxImg) lightboxImg.alt = getLang() === 'zh' ? item.zh : item.alt;
+  /* ---------- lightbox ---------- */
+  var lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('figcaption', lb);
+  var group = [], idx = 0, opener = null;
+
+  function itemsFor(name) {
+    var gallery = $('[data-gallery="' + name + '"]');
+    if (gallery) {
+      return $$('.thumb', gallery).map(function (t) {
+        return { src: t.getAttribute('data-src'), en: t.getAttribute('data-alt-en'), zh: t.getAttribute('data-alt-zh') };
+      });
+    }
+    var im = $('[data-lightbox="' + name + '"] img');
+    return [{ src: im.getAttribute('src'), en: im.getAttribute('data-alt-en') || im.alt, zh: im.getAttribute('data-alt-zh') || im.alt }];
   }
-
-  function openLightbox() {
-    if (!lightbox || !lightboxImg) return;
-    var item = slides[currentSlide];
-    lightboxImg.src = item.src;
-    lightboxImg.alt = item.alt;
-    if (!lightbox.open) lightbox.showModal();
+  function render() {
+    var it = group[idx];
+    lbImg.src = it.src;
+    lbImg.alt = it[lang()];
+    lbCap.textContent = it[lang()] + (group.length > 1 ? '  ·  ' + (idx + 1) + ' / ' + group.length : '');
+  }
+  function openLb(name, i, from) {
+    group = itemsFor(name); idx = i || 0; opener = from;
+    lb.classList.toggle('is-single', group.length < 2);
+    render();
+    lb.hidden = false;
     document.body.style.overflow = 'hidden';
-    syncLightboxCaption();
-    if (closeBtn) closeBtn.focus();
+    $('.lb-close', lb).focus();
   }
-
-  function closeLightbox() {
-    if (!lightbox) return;
-    lightbox.close();
+  function closeLb() {
+    lb.hidden = true;
+    document.body.style.overflow = '';
+    if (opener) opener.focus();
   }
+  function step(d) { if (group.length > 1) { idx = (idx + d + group.length) % group.length; render(); } }
 
-  function stepLightbox(delta) {
-    setSlide(currentSlide + delta);
-    if (lightboxImg) {
-      lightboxImg.src = slides[currentSlide].src;
-      lightboxImg.alt = slides[currentSlide].alt;
-    }
-    syncLightboxCaption();
-  }
-
-  if (zoomBtn) zoomBtn.addEventListener('click', openLightbox);
-  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
-  if (prevBtn) prevBtn.addEventListener('click', function () { stepLightbox(-1); });
-  if (nextBtn) nextBtn.addEventListener('click', function () { stepLightbox(1); });
-
-  if (lightbox) {
-    lightbox.addEventListener('close', function () {
-      document.body.style.overflow = '';
-      if (zoomBtn) zoomBtn.focus({ preventScroll: true });
+  $$('[data-lightbox]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openLb(btn.getAttribute('data-lightbox'), parseInt(btn.getAttribute('data-index') || '0', 10), btn);
     });
-    lightbox.querySelectorAll('[data-close-lightbox]').forEach(function (el) {
-      el.addEventListener('click', closeLightbox);
-    });
-  }
-
-  document.addEventListener('keydown', function (event) {
-    if (!lightbox || !lightbox.open) return;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      stepLightbox(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  $('.lb-close', lb).addEventListener('click', closeLb);
+  $('.lb-prev', lb).addEventListener('click', function () { step(-1); });
+  $('.lb-next', lb).addEventListener('click', function () { step(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeLb(); }
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+    else if (e.key === 'Tab') {
+      var f = $$('button', lb).filter(function (b) { return b.offsetParent !== null && getComputedStyle(b).visibility !== 'hidden'; });
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-
-  /* ------------------------------------------------------------------------
-     8. Subtle Scroll Reveal & Active Nav Link Tracking
-     ------------------------------------------------------------------------ */
-  var sections = document.querySelectorAll('main section[id]');
-  var navLinks = document.querySelectorAll('.site-nav .nav-link');
-
-  if ('IntersectionObserver' in window) {
-    if (!isReducedMotion()) {
-      root.classList.add('js-reveal');
-      var revealObs = new IntersectionObserver(
-        function (entries, observer) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
-      );
-      document.querySelectorAll('.reveal').forEach(function (el) {
-        revealObs.observe(el);
-      });
-    }
-
-    var navObs = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var id = entry.target.getAttribute('id');
-          navLinks.forEach(function (link) {
-            link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
-          });
-        });
-      },
-      { rootMargin: '-28% 0px -58% 0px' }
-    );
-    sections.forEach(function (sec) {
-      navObs.observe(sec);
-    });
-  }
-
-  // Ensure document title matches initial language immediately
-  setSlide(0);
-  applyLanguage(getLang(), false);
 })();
