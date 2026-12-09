@@ -465,6 +465,7 @@ h2 {
 .results-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; font-size: 13px; font-weight: 700; color: var(--ink); }
 .results-head code { font-size: .92em; font-weight: 600; color: var(--mist-ink); }
 .results-scale { font-weight: 500; color: var(--muted); }
+.results-sub { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
 .bar { display: grid; grid-template-columns: 104px minmax(0, 1fr) 48px; gap: 12px; align-items: center; font-size: 13px; padding: 3px 0; }
 .bar-name { color: var(--ink-2); font-weight: 600; }
 .bar-track { height: 6px; border-radius: 3px; background: #EDEEF2; overflow: hidden; }

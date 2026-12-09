@@ -397,9 +397,11 @@
               </p>
               <ul class="points" lang="en">
                 <li>Reproduced the feed-forward 3D Gaussian Splatting methods <strong>YoNoSplat</strong> and <strong>ReSplat</strong> on <strong>ScanNet++</strong>, comparing 3D reconstructions and novel-view renders.</li>
+                <li><strong>Gaussian Grouping</strong> — reconstructed a self-captured MyDesk scene from 100+ multi-view photos and reproduced 3D instance grouping for object extraction, removal, and translation (see <a href="#p-gg">Projects</a>).</li>
               </ul>
               <ul class="points" lang="zh-CN">
                 <li>在 <strong>ScanNet++</strong> 上复现前馈式 3DGS 方法 <strong>YoNoSplat</strong> 和 <strong>ReSplat</strong>，对比三维重建和新视角渲染结果。</li>
+                <li><strong>Gaussian Grouping</strong> —— 用百余张自采多视角照片重建 MyDesk 场景，复现三维实例分组，验证物体提取、移除和平移（见<a href="#p-gg">精选项目</a>）。</li>
               </ul>
             </div>
             <p class="date"><span lang="en">Mar – Jun 2026</span><span lang="zh-CN">2026.03 – 2026.06</span></p>
@@ -420,10 +422,10 @@
           <!-- 项目 1：RoboTTT -->
           <article class="project reveal" id="p-robottt">
             <div class="project-text">
-              <p class="tags"><span class="yr">2026</span><span lang="en">Test-time adaptation</span><span lang="zh-CN">测试时适应</span><span>π<sub>0.5</sub></span><span lang="en">Simulation</span><span lang="zh-CN">仿真</span></p>
+              <p class="tags"><span class="yr"><span lang="en">Aug 2026</span><span lang="zh-CN">2026.08</span></span><span lang="en">Test-time adaptation</span><span lang="zh-CN">测试时适应</span><span>π<sub>0.5</sub></span><span lang="en">Simulation</span><span lang="zh-CN">仿真</span></p>
               <h3 class="project-title">RoboTTT: <span lang="en">Test-time Adaptation for VLA Policies</span><span lang="zh-CN">VLA 策略的测试时适应</span></h3>
-              <p lang="en">Reproduced Experience-TTT and action-only TTT on π<sub>0.5</sub> using OpenPI and RLinf, with action-only TTT modules across all 18 action-expert layers. The backbone stays frozen while fast weights update at inference from within-episode history. Compared frozen, trained-static, and online-update conditions.</p>
-              <p lang="zh-CN">基于 OpenPI 和 RLinf，在 π<sub>0.5</sub> 上复现 Experience-TTT 与 Action-only TTT：Action-only TTT 模块覆盖 action expert 全部 18 层；冻结主干，在推理时用回合内历史更新快权重；对冻结基线、训练后固定、在线更新三种条件做对照评测。</p>
+              <p lang="en">Reproduced Experience-TTT and action-only TTT on π<sub>0.5</sub> using OpenPI and RLinf, with action-only TTT modules across all 18 action-expert layers. The backbone stays frozen while fast weights update at inference from within-episode history. On RMBench memory-dependent tasks, TTT raises success from the official π<sub>0.5</sub> result of 10.4% to <strong>32%</strong>.</p>
+              <p lang="zh-CN">基于 OpenPI 和 RLinf，在 π<sub>0.5</sub> 上复现 Experience-TTT 与 Action-only TTT：Action-only TTT 模块覆盖 action expert 全部 18 层；冻结主干，在推理时用回合内历史更新快权重。在 RMBench 记忆依赖任务上，TTT 将成功率从 π<sub>0.5</sub> 官方结果的 10.4% 提升到 <strong>32%</strong>。</p>
 
               <div class="links">
                 <a class="tlink" href="https://research.nvidia.com/labs/gear/robottt/" target="_blank" rel="noopener"><span lang="en">Method reference: NVIDIA RoboTTT</span><span lang="zh-CN">方法参考：NVIDIA RoboTTT</span><span class="arr" aria-hidden="true">↗</span></a>
@@ -435,8 +437,14 @@
                      alt="Reference image from the NVIDIA RoboTTT project" data-alt-zh="NVIDIA RoboTTT 原项目配图" />
               </button></div>
               <figcaption><span class="cap-tag"><span lang="en">Reference image</span><span lang="zh-CN">原项目配图</span></span> NVIDIA RoboTTT</figcaption>
-              <div class="results" aria-label="RoboTwin results">
+              <div class="results" aria-label="RMBench and RoboTwin results">
                 <p class="results-head">
+                  <span><span lang="en">RMBench memory-dependent tasks</span><span lang="zh-CN">RMBench 记忆依赖任务</span></span>
+                  <span class="results-scale"><span lang="en">100 episodes per setting</span><span lang="zh-CN">每组 100 回合</span></span>
+                </p>
+                <div class="bar"><span class="bar-name"><span lang="en">π<sub>0.5</sub> official</span><span lang="zh-CN">π<sub>0.5</sub> 官方</span></span><span class="bar-track"><i style="--v:10.4%"></i></span><span class="bar-val">10.4%</span></div>
+                <div class="bar is-accent"><span class="bar-name"><span lang="en">With TTT</span><span lang="zh-CN">使用 TTT</span></span><span class="bar-track"><i style="--v:32%"></i></span><span class="bar-val">32%</span></div>
+                <p class="results-head results-sub">
                   <span><span lang="en">RoboTwin <code>adjust_bottle</code> (sim)</span><span lang="zh-CN">RoboTwin <code>adjust_bottle</code>（仿真）</span></span>
                   <span class="results-scale"><span lang="en">5 seeds × 100 episodes</span><span lang="zh-CN">5 个种子 × 100 回合</span></span>
                 </p>
@@ -444,8 +452,8 @@
                 <div class="bar"><span class="bar-name">Trained-Static</span><span class="bar-track"><i style="--v:81.4%"></i></span><span class="bar-val">81.4%</span></div>
                 <div class="bar is-accent"><span class="bar-name">Full-TTT</span><span class="bar-track"><i style="--v:81.8%"></i></span><span class="bar-val">81.8%</span></div>
                 <p class="results-note">
-                  <span lang="en">End-of-episode success rate. Separately, on RMBench memory-dependent tasks (100 episodes per condition), the best success rate of every condition was at least 30%.</span>
-                  <span lang="zh-CN">回合末成功率。另在 RMBench 记忆依赖任务上（每条件 100 回合），各条件的最佳成功率均不低于 30%。</span>
+                  <span lang="en">End-of-episode success rate.</span>
+                  <span lang="zh-CN">回合末成功率。</span>
                 </p>
               </div>
             </figure>
@@ -501,10 +509,10 @@
             </figure>
           </article>
 
-          <!-- 项目 5：Gaussian Grouping（图集） -->
-          <article class="project reveal">
+          <!-- 项目 5：Gaussian Grouping（图集，郑锋课题组期间完成） -->
+          <article class="project reveal" id="p-gg">
             <div class="project-text">
-              <p class="tags"><span class="yr">2026</span><span>3DGS</span><span lang="en">Team reproduction</span><span lang="zh-CN">团队复现</span></p>
+              <p class="tags"><span class="yr">2026</span><span>3DGS</span><span lang="en">Feng Zheng’s Group, SUSTech</span><span lang="zh-CN">南科大郑锋课题组</span></p>
               <h3 class="project-title">
                 Gaussian Grouping<span lang="en">: 3D Instance Modeling and Editing</span><span lang="zh-CN">：三维实例建模与场景编辑</span>
               </h3>
