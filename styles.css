@@ -391,6 +391,11 @@ h2 {
 }
 .badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .85; }
 .badge-review { color: var(--mist-ink); background: var(--mist-soft); }
+.badge-ccf { color: #fff; background: var(--indigo); margin-left: 2px; }
+.badge-ccf::before { display: none; }
+.venue-note { margin-left: 6px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.pub-desc strong { color: var(--orange-ink); }
+.h-note { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--orange-ink); background: var(--orange-soft); vertical-align: 1px; }
 .pub-tile {
   position: relative; overflow: hidden;
   display: grid; align-content: center; justify-items: start; gap: 2px;

@@ -98,8 +98,8 @@
 
           <p class="interests intro-fade" style="--d:200ms">
             <span class="interests-label"><span lang="en">Interests</span><span lang="zh-CN">研究兴趣</span></span>
-            <span lang="en">Robot learning · World action models · Test-time adaptation · In-context learning</span>
-            <span lang="zh-CN">机器人学习 · 世界动作模型 · 测试时适应 · 上下文学习</span>
+            <span lang="en">VLA policies · Embodied agents · World action models (WAM) · Embodied data</span>
+            <span lang="zh-CN">VLA · 具身 Agent · 世界动作模型（WAM）· 具身数据</span>
           </p>
 
           <div class="contact intro-fade" style="--d:260ms">
@@ -313,13 +313,13 @@
                    alt="DreamTraj framework overview" data-alt-zh="DreamTraj 方法框架图" />
             </button></div>
             <div class="pub-main">
-              <p class="venue">AAAI 2027 <span class="badge"><span lang="en">Accepted</span><span lang="zh-CN">已录用</span></span></p>
+              <p class="venue">AAAI 2027 <span class="badge"><span lang="en">Accepted</span><span lang="zh-CN">已录用</span></span> <span class="badge badge-ccf">CCF-A</span> <span class="venue-note"><span lang="en">main-track acceptance rate 13.2% (5,545 / 42,024)</span><span lang="zh-CN">主会录用率 13.2%（5,545 / 42,024）</span></span></p>
               <h3 class="pub-title">
                 <a href="https://arxiv.org/abs/2608.00486" target="_blank" rel="noopener">DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents</a>
               </h3>
               <p class="authors">Tongsheng Ding, Yixuan Yang, Zhen Luo, <strong class="me">Boyu Wang</strong>, Luyang Xie, Jinyu Yang, Feng Zheng</p>
-              <p class="pub-desc" lang="en">Predicts 6-DoF object trajectories from the intermediate representations of a video diffusion model.</p>
-              <p class="pub-desc" lang="zh-CN">从视频扩散模型的中间表征生成物体的六自由度轨迹。</p>
+              <p class="pub-desc" lang="en">Predicts 6-DoF object trajectories from the intermediate representations of a video diffusion model. My part: curating and annotating the Move dataset, and the 6-DoF trajectory extraction pipeline for generated videos.</p>
+              <p class="pub-desc" lang="zh-CN">从视频扩散模型的中间表征生成物体的六自由度轨迹。我负责 Move 数据集的筛选与标注，以及生成视频的 6-DoF 轨迹提取管线。</p>
               <div class="links">
                 <a class="tlink" href="https://arxiv.org/abs/2608.00486" target="_blank" rel="noopener">arXiv<span class="arr" aria-hidden="true">↗</span></a>
                 <a class="tlink" href="https://whathappen0.github.io/DreamTraj/" target="_blank" rel="noopener"><span lang="en">Project page</span><span lang="zh-CN">项目主页</span><span class="arr" aria-hidden="true">↗</span></a>
@@ -348,8 +348,8 @@
               <p class="venue">RSS 2027 <span class="badge badge-review"><span lang="en">Under review</span><span lang="zh-CN">在投</span></span></p>
               <h3 class="pub-title">PACT: Steering World Action Models with Reasoning Agents via Visual Prompts and Calibrated Switching</h3>
               <p class="authors">Jisong Cai, Xinyi Chen, <strong class="me">Boyu Wang</strong>, Zhixuan Liang, Qinlu Guo, Yutong Wang, Qishen Wang, Ryan Ji, Weinan Zhang, Yao Mu</p>
-              <p class="pub-desc" lang="en">Stage 1 submitted.</p>
-              <p class="pub-desc" lang="zh-CN">第一阶段已提交。</p>
+              <p class="pub-desc" lang="en">Stage 1 submitted. Memory-track success <strong>2.2×</strong> (8.3% → 18.3%); false completion triggers cut by <strong>500×</strong> (61.7% → 0.11%). My part: the demonstration data pipeline that supervises the MemoVLM planner.</p>
+              <p class="pub-desc" lang="zh-CN">第一阶段已提交。Memory 赛道成功率 <strong>2.2×</strong>（8.3% → 18.3%）；完成判定误触发降低 <strong>500×</strong>（61.7% → 0.11%）。我负责为 MemoVLM 规划器提供监督的示范数据管线。</p>
             </div>
           </article>
         </div>
@@ -376,12 +376,12 @@
                 <span lang="zh-CN">本科科研实习生 · 导师：<a href="https://scalelab-sjtu.github.io/people.html" target="_blank" rel="noopener">穆尧</a></span>
               </p>
               <ul class="points" lang="en">
-                <li><strong>Agentic world action models</strong> <span class="live">ongoing</span> — Since Oct 2026, built a RoboCasa365 demonstration pipeline combining FLORA TempSeg temporal segmentation, language annotation, and review; designed demonstration-to-query pairs for retrieval-based action conditioning and evaluation in new scenes.</li>
-                <li><strong>Policy adaptation</strong> — RoboTTT-style test-time adaptation for VLA policies (see <a href="#p-robottt">Projects</a>).</li>
+                <li><strong>Agentic WAM data pipeline → PACT</strong> <span class="live">ongoing</span> — Since Oct 2026, chained FLORA TempSeg segmentation, captioning, and review to cut demonstrations into language-labelled subtasks; annotated all of <strong>RoboDojo</strong> and all <strong>365</strong> RoboCasa365 tasks on <strong>32 A800</strong> GPUs. The labels supervise PACT’s MemoVLM planner without human annotation (see <a href="#publications">Publications</a>).</li>
+                <li><strong>RoboTTT</strong> — Implemented Experience-TTT and action-only TTT on π<sub>0.5</sub>; on RMBench memory-dependent tasks, success rose <strong>3.1×</strong> over the official π<sub>0.5</sub> result (10.4% → 32%) (see <a href="#p-robottt">Projects</a>).</li>
               </ul>
               <ul class="points" lang="zh-CN">
-                <li><strong>Agentic World Action Model</strong> <span class="live">在研</span> —— 自 2026.10 起搭建 RoboCasa365 示范处理管线，串联 FLORA TempSeg 时序分段、语言标注与结果审阅；设计历史示范与当前任务配对，为基于检索的动作生成与新场景迁移评估提供数据。</li>
-                <li><strong>策略适应</strong> —— 开展 RoboTTT 风格的 VLA 策略测试时适应研究（见<a href="#p-robottt">精选项目</a>）。</li>
+                <li><strong>Agentic WAM 示范数据管线 → PACT</strong> <span class="live">在研</span> —— 自 2026.10 起串联 FLORA TempSeg 切分、Captioner 标注与审阅，将示范切成带语言描述的子任务；在 <strong>32 张 A800</strong> 上完成 <strong>RoboDojo</strong> 与 RoboCasa365 全部 <strong>365</strong> 项任务的标注，用作 PACT 中 MemoVLM 规划器的自动监督（见<a href="#publications">论文</a>）。</li>
+                <li><strong>RoboTTT</strong> —— 在 π<sub>0.5</sub> 上实现 Experience-TTT 与 Action-only TTT；RMBench 记忆依赖任务成功率较官方结果提升至 <strong>3.1×</strong>（10.4% → 32%）（见<a href="#p-robottt">精选项目</a>）。</li>
               </ul>
             </div>
             <p class="date"><span lang="en">Jul 2026 – Present</span><span lang="zh-CN">2026.07 – 至今</span></p>
@@ -396,10 +396,12 @@
                 <span lang="zh-CN">本科科研实习生 · 导师：<a href="https://sustech.edu.cn/en/faculties/zhengfeng.html" target="_blank" rel="noopener">郑锋</a></span>
               </p>
               <ul class="points" lang="en">
+                <li><strong>DreamTraj → AAAI 2027</strong> — Curated the Move dataset from 6 egocentric hand–object corpora (<strong>7,246 → 2,975</strong> clips, fine-grained instructions drafted with Qwen3.5 and human-checked), and built the 6-DoF trajectory extraction pipeline for generated videos (GroundingDINO + SAM2, DA3, SAM 3D, FoundationPose), adding <strong>2,063</strong> trajectories for <strong>5,038</strong> in total.</li>
                 <li>Reproduced the feed-forward 3D Gaussian Splatting methods <strong>YoNoSplat</strong> and <strong>ReSplat</strong> on <strong>ScanNet++</strong>, comparing 3D reconstructions and novel-view renders.</li>
                 <li><strong>Gaussian Grouping</strong> — reconstructed a self-captured MyDesk scene from 100+ multi-view photos and reproduced 3D instance grouping for object extraction, removal, and translation (see <a href="#p-gg">Projects</a>).</li>
               </ul>
               <ul class="points" lang="zh-CN">
+                <li><strong>DreamTraj → AAAI 2027</strong> —— 负责 Move 数据集的筛选与标注：从 6 个第一视角手物交互数据集中筛选（<strong>7,246 → 2,975</strong> 段），用 Qwen3.5 起草细粒度指令后人工校对；搭建生成视频的 6-DoF 轨迹提取管线（GroundingDINO + SAM2、DA3、SAM 3D、FoundationPose），新增 <strong>2,063</strong> 条轨迹，数据集共 <strong>5,038</strong> 条。</li>
                 <li>在 <strong>ScanNet++</strong> 上复现前馈式 3DGS 方法 <strong>YoNoSplat</strong> 和 <strong>ReSplat</strong>，对比三维重建和新视角渲染结果。</li>
                 <li><strong>Gaussian Grouping</strong> —— 用百余张自采多视角照片重建 MyDesk 场景，复现三维实例分组，验证物体提取、移除和平移（见<a href="#p-gg">精选项目</a>）。</li>
               </ul>
@@ -560,8 +562,9 @@
         </header>
         <div class="section-body">
           <ul class="honors">
-            <li class="reveal"><span class="h-year">2025</span><span><span lang="en">First-Class Residential College Scholarship, SUSTech</span><span lang="zh-CN">南方科技大学书院一等奖学金</span></span></li>
-            <li class="reveal"><span class="h-year">2024</span><span><span lang="en">Second-Class Residential College Scholarship, SUSTech</span><span lang="zh-CN">南方科技大学书院二等奖学金</span></span></li>
+            <li class="reveal"><span class="h-year">2025</span><span><span lang="en">First-Class Residential College Scholarship, SUSTech</span><span lang="zh-CN">南方科技大学书院一等奖学金</span> <span class="h-note">10%</span></span></li>
+            <li class="reveal"><span class="h-year">2024</span><span><span lang="en">Second-Class Residential College Scholarship, SUSTech</span><span lang="zh-CN">南方科技大学书院二等奖学金</span> <span class="h-note">5%</span></span></li>
+            <li class="reveal"><span class="h-year">—</span><span><span lang="en">University Motto Scholarship, SUSTech</span><span lang="zh-CN">南方科技大学校训奖学金</span></span></li>
           </ul>
         </div>
       </div>
