@@ -462,36 +462,56 @@
           </article>
 
           <!-- 项目 2 & 3：无媒体，文字卡片并排 -->
-          <div class="project-pair">
-            <article class="project-card reveal">
-              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true">
-                <path d="M5 30 C11 22 17 22 22 28 S33 34 39 26" class="g-line" pathLength="1" /><circle cx="22" cy="28" r="3" class="g-dot" /><path d="M36 42 V14 a5 5 0 0 0 -10 0" class="g-cane" pathLength="1" fill="none" />
-              </svg>
-              <p class="tags"><span class="yr"><span lang="en">Jun 2026 – Present</span><span lang="zh-CN">2026.06 – 至今</span></span><span>PPO</span><span>MimicKit</span></p>
+          <!-- 项目 2：拐杖机器人（视频 + 课题组稿件配图） -->
+          <article class="project reveal is-flipped" id="p-cane">
+            <div class="project-text">
+              <p class="tags"><span class="yr"><span lang="en">Jun 2026 – Present</span><span lang="zh-CN">2026.06 – 至今</span></span><span lang="en">Cane robot</span><span lang="zh-CN">拐杖机器人</span><span>PPO</span><span>MimicKit</span></p>
               <h3 class="project-title">
                 <span lang="en">Cane-assisted Gait: Hierarchical RL and Balance Evaluation</span>
                 <span lang="zh-CN">拐杖辅助步态：分层强化学习与平衡评估</span>
               </h3>
               <p lang="en">Helped train a high-level cane policy with PPO in MimicKit. Compared learned policies with a fixed-follow baseline using COM, extrapolated COM, and waist-IMU data (25 episodes of 20 s per condition, 30 Hz).</p>
               <p lang="zh-CN">参与基于 MimicKit 的高层拐杖 PPO 策略训练。使用质心（COM）、外推质心（XCoM）及腰部 IMU 数据，对比学习策略与定点跟随基线；每组 25 回合，每回合 20 秒，30 Hz。</p>
-            </article>
+              <p class="project-note" lang="en">The platform is our group’s wheel-legged cane robot; the video shows a clinical walking trial with live gait segmentation and COM balance metrics.</p>
+              <p class="project-note" lang="zh-CN">平台为课题组的轮腿式拐杖机器人；视频为临床步行试验，同步显示步态分期与质心（COM）平衡指标。</p>
+            </div>
+            <figure class="project-media">
+              <div class="vf"><div class="video-wrap">
+                <video controls playsinline muted preload="none" poster="./assets/Cane_Robot_Poster.webp" width="1280" height="720">
+                  <source src="./assets/Cane_Robot_Clinical_Demo.mp4" type="video/mp4" />
+                </video>
+              </div></div>
+              <figcaption><span class="cap-tag"><span lang="en">Clinical trial</span><span lang="zh-CN">临床试验</span></span><span lang="en">Walking with the cane robot · gait phase and COM metrics (2× speed, faces blurred)</span><span lang="zh-CN">患者在拐杖机器人辅助下步行 · 步态分期与 COM 指标（2 倍速，已打码）</span></figcaption>
+              <div class="fig-row">
+                <div class="vf"><button type="button" class="media-btn" data-lightbox="cane" data-index="0" aria-label="Enlarge image / 放大图片">
+                  <img src="./assets/Cane_Robot_Overview.webp" width="1584" height="581" loading="lazy"
+                       alt="Wheel-legged cane robot following a walking user outdoors, with hardware overview" data-alt-zh="轮腿式拐杖机器人户外跟随行走与硬件构成" />
+                </button></div>
+                <div class="vf"><button type="button" class="media-btn" data-lightbox="cane" data-index="1" aria-label="Enlarge image / 放大图片">
+                  <img src="./assets/Cane_Robot_COM_Balance.webp" width="1500" height="405" loading="lazy"
+                       alt="COM angular velocity and acceleration distributions with and without cane support" data-alt-zh="有无拐杖支撑时质心角速度与加速度分布对比" />
+                </button></div>
+              </div>
+              <figcaption><span class="cap-tag"><span lang="en">Group manuscript</span><span lang="zh-CN">课题组稿件</span></span><span lang="en">Robot platform (left) · clinical COM balance evaluation (right)</span><span lang="zh-CN">机器人平台（左）· 临床 COM 平衡评估（右）</span></figcaption>
+            </figure>
+          </article>
 
-            <article class="project-card reveal">
-              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true">
-                <path d="M24 6 L40 15 V33 L24 42 L8 33 V15 Z M8 15 L24 24 L40 15 M24 24 V42" class="g-line" pathLength="1" />
-                <circle cx="24" cy="24" r="3" class="g-dot" />
-              </svg>
-              <p class="tags"><span class="yr"><span lang="en">Jul – Aug 2026</span><span lang="zh-CN">2026.07 – 2026.08</span></span><span>VGGT</span><span>GeoVAE</span></p>
-              <h3 class="project-title">
-                Action-aware GeoVAE<span lang="en">: 3D Geometry and Robot State</span><span lang="zh-CN">：三维几何与机器人状态表征</span>
-              </h3>
-              <p lang="en">Added a robot-state reconstruction branch to VGGT/GeoVAE geometry latents, and compared nine loss-weight settings (1,000 steps each) for reconstruction error and training stability.</p>
-              <p lang="zh-CN">在 VGGT/GeoVAE 几何潜变量上接入机器人状态重建分支，对 9 组损失权重配置进行实验（各 1,000 步），比较重建误差与训练稳定性。</p>
-            </article>
-          </div>
+          <!-- 项目 3：GeoVAE（文字卡片） -->
+          <article class="project-card reveal">
+            <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 6 L40 15 V33 L24 42 L8 33 V15 Z M8 15 L24 24 L40 15 M24 24 V42" class="g-line" pathLength="1" />
+              <circle cx="24" cy="24" r="3" class="g-dot" />
+            </svg>
+            <p class="tags"><span class="yr"><span lang="en">Jul – Aug 2026</span><span lang="zh-CN">2026.07 – 2026.08</span></span><span>VGGT</span><span>GeoVAE</span></p>
+            <h3 class="project-title">
+              Action-aware GeoVAE<span lang="en">: 3D Geometry and Robot State</span><span lang="zh-CN">：三维几何与机器人状态表征</span>
+            </h3>
+            <p lang="en">Added a robot-state reconstruction branch to VGGT/GeoVAE geometry latents, and compared nine loss-weight settings (1,000 steps each) for reconstruction error and training stability.</p>
+            <p lang="zh-CN">在 VGGT/GeoVAE 几何潜变量上接入机器人状态重建分支，对 9 组损失权重配置进行实验（各 1,000 步），比较重建误差与训练稳定性。</p>
+          </article>
 
           <!-- 项目 4：双 UR5e（视频） -->
-          <article class="project reveal is-flipped">
+          <article class="project reveal">
             <div class="project-text">
               <p class="tags"><span class="yr"><span lang="en">Apr – Jun 2026</span><span lang="zh-CN">2026.04 – 2026.06</span></span><span>Isaac Sim</span><span>UR5e</span><span lang="en">Course team project</span><span lang="zh-CN">课程团队项目</span></p>
               <h3 class="project-title">
@@ -512,7 +532,7 @@
           </article>
 
           <!-- 项目 5：Gaussian Grouping（图集，郑锋课题组期间完成） -->
-          <article class="project reveal" id="p-gg">
+          <article class="project reveal is-flipped" id="p-gg">
             <div class="project-text">
               <p class="tags"><span class="yr">2026</span><span>3DGS</span><span lang="en">Feng Zheng’s Group, SUSTech</span><span lang="zh-CN">南科大郑锋课题组</span></p>
               <h3 class="project-title">

@@ -369,8 +369,9 @@
         return { src: t.getAttribute('data-src'), en: t.getAttribute('data-alt-en'), zh: t.getAttribute('data-alt-zh') };
       });
     }
-    var im = $('[data-lightbox="' + name + '"] img');
-    return [{ src: im.getAttribute('src'), en: im.getAttribute('data-alt-en') || im.alt, zh: im.getAttribute('data-alt-zh') || im.alt }];
+    return $$('[data-lightbox="' + name + '"] img').map(function (im) {
+      return { src: im.getAttribute('src'), en: im.getAttribute('data-alt-en') || im.alt, zh: im.getAttribute('data-alt-zh') || im.alt };
+    });
   }
   function render() {
     var it = group[idx];
